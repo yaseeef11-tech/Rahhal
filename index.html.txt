@@ -1,0 +1,4218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2B1F19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="رحّال" />
+  <title>رحّال — مخطط السفر والطلعات</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #201A16;
+      --paper: #F4EFE6;
+      --surface: #FFFDF9;
+      --surface-2: #EDE4D6;
+      --palm: #1E634E;
+      --palm-soft: rgba(30, 99, 78, 0.11);
+      --saffron: #B97714;
+      --saffron-soft: rgba(185, 119, 20, 0.13);
+      --madder: #9E3426;
+      --madder-soft: rgba(158, 52, 38, 0.12);
+      --muted: #65594E;
+      --faint: #918376;
+      --line: rgba(43, 31, 25, 0.09);
+      --line-2: rgba(43, 31, 25, 0.17);
+      --good: #1F7A4C;
+      --warn: #B76E12;
+      --bad: #B8332A;
+
+      --shadow-sm: 0 2px 8px rgba(43, 31, 25, 0.05);
+      --shadow-md: 0 10px 26px rgba(43, 31, 25, 0.09);
+      --shadow-lg: 0 20px 44px rgba(32, 26, 22, 0.18);
+
+      --r-xs: 8px;
+      --r-sm: 12px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --r-xl: 28px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-display: 'Cairo', 'Tajawal', system-ui, sans-serif;
+      --font-body: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --ink: #F2ECE3;
+        --paper: #16120F;
+        --surface: #201A16;
+        --surface-2: #2B231D;
+        --palm: #3EA884;
+        --palm-soft: rgba(62, 168, 132, 0.16);
+        --saffron: #E2A33E;
+        --saffron-soft: rgba(226, 163, 62, 0.16);
+        --madder: #E06B5B;
+        --madder-soft: rgba(224, 107, 91, 0.16);
+        --muted: #B6A99B;
+        --faint: #84776B;
+        --line: rgba(242, 236, 227, 0.09);
+        --line-2: rgba(242, 236, 227, 0.17);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    html[data-theme="dark"] {
+      --ink: #F2ECE3;
+      --paper: #16120F;
+      --surface: #201A16;
+      --surface-2: #2B231D;
+      --palm: #3EA884;
+      --palm-soft: rgba(62, 168, 132, 0.16);
+      --saffron: #E2A33E;
+      --saffron-soft: rgba(226, 163, 62, 0.16);
+      --madder: #E06B5B;
+      --madder-soft: rgba(224, 107, 91, 0.16);
+      --muted: #B6A99B;
+      --faint: #84776B;
+      --line: rgba(242, 236, 227, 0.09);
+      --line-2: rgba(242, 236, 227, 0.17);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    a {
+      color: var(--palm);
+      text-decoration: none;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, #2B1F19, #1E634E);
+      color: #F4EFE6;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+
+    .main-view {
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-pad { padding: 14px 15px; }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--r-lg);
+      padding: 18px;
+      background: linear-gradient(135deg, #2B1F19 0%, #3A2920 55%, #1E634E 135%);
+      color: #F7F2EA;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset-inline-end: -28px;
+      bottom: -28px;
+      width: 140px;
+      height: 140px;
+      border-radius: 32px;
+      border: 2px solid rgba(244, 239, 230, 0.11);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      font-size: 12px;
+      font-weight: 700;
+      color: #F6D89E;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: rgba(247, 242, 234, 0.82);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--r-sm);
+      padding: 8px 10px;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .hero-stat-lbl {
+      font-size: 11.5px;
+      color: rgba(247, 242, 234, 0.76);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 15px;
+      border-radius: var(--r-sm);
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.13s ease, opacity 0.13s ease, background 0.13s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--palm);
+      color: #FFFDF9;
+    }
+
+    .btn-saffron {
+      background: var(--saffron);
+      color: #FFFDF9;
+    }
+
+    .btn-soft {
+      background: var(--palm-soft);
+      color: var(--palm);
+    }
+
+    .btn-plain {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      background: var(--madder-soft);
+      color: var(--madder);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 0 11px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-block { width: 100%; }
+
+    .btn-link {
+      color: var(--palm);
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 2px;
+    }
+
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .quick-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 11px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.13s ease;
+    }
+
+    .quick-tile:active { transform: scale(0.96); }
+
+    .quick-ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+    }
+
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: var(--r-md);
+      scrollbar-width: none;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+
+    .subtab {
+      flex: 1 0 auto;
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .subtab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .boarding {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .boarding.is-cancelled { opacity: 0.62; }
+
+    .boarding-top {
+      padding: 12px 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px dashed var(--line-2);
+      position: relative;
+    }
+
+    .boarding-top::before,
+    .boarding-top::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .boarding-top::before { inset-inline-start: -8px; }
+    .boarding-top::after { inset-inline-end: -8px; }
+
+    .boarding-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .boarding-route {
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .route-city {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .route-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .route-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--palm);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .boarding-foot {
+      padding: 9px 14px;
+      background: var(--surface-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .boarding-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-palm { background: var(--palm-soft); color: var(--palm); }
+    .badge-saffron { background: var(--saffron-soft); color: var(--saffron); }
+    .badge-danger { background: var(--madder-soft); color: var(--madder); }
+    .badge-neutral { background: var(--surface-2); color: var(--muted); }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    .check-row:last-child { border-bottom: none; }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--line-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: var(--surface);
+      color: transparent;
+      transition: all 0.14s ease;
+    }
+
+    .check-box.checked {
+      background: var(--palm);
+      border-color: var(--palm);
+      color: #FFFDF9;
+    }
+
+    .check-title {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .check-row.is-done .check-title {
+      text-decoration: line-through;
+      color: var(--faint);
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--palm);
+      transition: width 0.25s ease;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--palm);
+    }
+
+    .textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 35;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--palm);
+    }
+
+    .nav-btn.active .nav-ic {
+      background: var(--palm-soft);
+    }
+
+    .nav-ic {
+      width: 38px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 5px;
+      inset-inline-end: 24%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--madder);
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 15, 12, 0.56);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 91dvh;
+      background: var(--paper);
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-head {
+      padding: 14px 16px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      margin: 0;
+    }
+
+    .sheet-body {
+      padding: 15px 16px calc(22px + var(--safe-bottom));
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sheet-foot {
+      padding: 11px 16px calc(11px + var(--safe-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(28px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+
+    .toast-wrap {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      inset-inline: 16px;
+      z-index: 90;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #231B16;
+      color: #F7F2EA;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1.5px dashed var(--line-2);
+      border-radius: var(--r-md);
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-ic {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--palm);
+      display: grid;
+      place-items: center;
+    }
+
+    .callout {
+      padding: 11px 13px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .callout.palm { background: var(--palm-soft); color: var(--ink); }
+    .callout.saffron { background: var(--saffron-soft); color: var(--ink); }
+    .callout.danger { background: var(--madder-soft); color: var(--ink); }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--line-2);
+      border-top-color: var(--palm);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .ico { width: 20px; height: 20px; flex-shrink: 0; }
+    .ico-sm { width: 16px; height: 16px; flex-shrink: 0; }
+    .ico-lg { width: 24px; height: 24px; flex-shrink: 0; }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-center { display: flex; align-items: center; gap: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .text-muted { color: var(--muted); }
+    .text-faint { color: var(--faint); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+
+    .ic-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="sheet-root"></div>
+  <div id="toast-root" class="toast-wrap"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         1. SVG ICONS
+         ===================================================================== */
+      const ICONS = {
+        compass: '<circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+        home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',
+        plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+        train: '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 18-2 3"/><path d="m18 21-2-3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/>',
+        bed: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+        car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+        ticket: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+        tent: '<path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/>',
+        mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+        bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+        more: '<circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/>',
+        plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+        bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        doc: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/>',
+        wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+        sparkle: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+        edit: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+        trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+        external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+        close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        back: '<polyline points="9 18 15 12 9 6"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>',
+        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',
+        mountain: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+        upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+        mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'
+      };
+
+      function ico(name, cls = 'ico') {
+        const path = ICONS[name] || ICONS.compass;
+        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+      }
+
+      /* =====================================================================
+         2. CONSTANTS & HELPERS
+         ===================================================================== */
+      const STORAGE_KEY = 'rahhal_v1_store';
+
+      const BOOKING_TYPES = {
+        flight:    { name: 'طيران',         icon: 'plane',   color: '#1E634E', bg: 'rgba(30,99,78,0.12)' },
+        train:     { name: 'قطار',          icon: 'train',   color: '#B97714', bg: 'rgba(185,119,20,0.14)' },
+        stay:      { name: 'فندق / سكن',    icon: 'bed',     color: '#3B5B8C', bg: 'rgba(59,91,140,0.13)' },
+        car:       { name: 'سيارة / توصيل', icon: 'car',     color: '#7A4E2D', bg: 'rgba(122,78,45,0.13)' },
+        transit:   { name: 'نقل داخلي',     icon: 'train',   color: '#2A7A68', bg: 'rgba(42,122,104,0.12)' },
+        museum:    { name: 'متحف / معلم',   icon: 'ticket',  color: '#8E3B5A', bg: 'rgba(142,59,90,0.13)' },
+        park:      { name: 'منتزه / حديقة', icon: 'sun',     color: '#2F7D32', bg: 'rgba(47,125,50,0.12)' },
+        activity:  { name: 'فعالية / تذكرة',icon: 'ticket',  color: '#9E3426', bg: 'rgba(158,52,38,0.12)' },
+        insurance: { name: 'تأمين سفر',     icon: 'shield',  color: '#4B5563', bg: 'rgba(75,85,99,0.13)' },
+        other:     { name: 'حجز آخر',       icon: 'doc',     color: '#65594E', bg: 'rgba(101,89,78,0.13)' }
+      };
+
+      const OUTING_TYPES = {
+        kashta:     { name: 'كشتة برية',      icon: 'tent',     color: '#1E634E', bg: 'rgba(30,99,78,0.12)' },
+        cafe:       { name: 'كافيه / مطعم',   icon: 'coffee',   color: '#7A4E2D', bg: 'rgba(122,78,45,0.13)' },
+        heritage:   { name: 'تراث ومتاحف',    icon: 'ticket',   color: '#8E3B5A', bg: 'rgba(142,59,90,0.13)' },
+        mountain:   { name: 'جبال وأودية',    icon: 'mountain', color: '#B97714', bg: 'rgba(185,119,20,0.14)' },
+        mall:       { name: 'تسوق وتمشية',    icon: 'bag',      color: '#3B5B8C', bg: 'rgba(59,91,140,0.13)' },
+        family:     { name: 'طلعة عائلية',    icon: 'sun',      color: '#2F7D32', bg: 'rgba(47,125,50,0.12)' },
+        weekendGet: { name: 'ويكند قريب',     icon: 'car',      color: '#9E3426', bg: 'rgba(158,52,38,0.12)' }
+      };
+
+      const PLACE_CATS = {
+        restaurant: 'مطعم',
+        cafe: 'كافيه',
+        museum: 'متحف / معلم',
+        nature: 'طبيعة / متنزه',
+        shopping: 'تسوق',
+        kashtaSpot: 'موقع كشتة',
+        service: 'خدمة / محطة'
+      };
+
+      const EXPENSE_CATS = {
+        flights: 'طيران وقطار',
+        stay: 'سكن وفنادق',
+        food: 'مطاعم وكافيهات',
+        transit: 'تنقل وسيارة',
+        tickets: 'تذاكر ومعالم',
+        shopping: 'تسوق وهدايا',
+        kashta: 'مقاضي وعزبة',
+        other: 'أخرى'
+      };
+
+      const REMINDER_OFFSETS = [
+        { min: 0, label: 'في نفس الوقت' },
+        { min: 15, label: 'قبل 15 دقيقة' },
+        { min: 30, label: 'قبل 30 دقيقة' },
+        { min: 60, label: 'قبل ساعة' },
+        { min: 120, label: 'قبل ساعتين' },
+        { min: 180, label: 'قبل 3 ساعات' },
+        { min: 1440, label: 'قبل يوم كامل' }
+      ];
+
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(raw) {
+        if (!raw) return '';
+        const s = String(raw).trim();
+        if (/^https?:\/\//i.test(s)) return s;
+        return '';
+      }
+
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function addDaysStr(iso, days) {
+        const d = parseLocalDate(iso);
+        d.setDate(d.getDate() + days);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function parseLocalDate(iso) {
+        if (!iso) return new Date();
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0);
+      }
+
+      function combineDateTime(isoDate, hhmm) {
+        if (!isoDate) return null;
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const [hh, mm] = (hhmm || '09:00').split(':').map(Number);
+        return new Date(y, (m || 1) - 1, d || 1, hh || 0, mm || 0, 0);
+      }
+
+      function formatGreg(iso) {
+        if (!iso) return '';
+        try {
+          const d = parseLocalDate(iso);
+          return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          }).format(d);
+        } catch {
+          return iso;
+        }
+      }
+
+      function formatGregShort(iso) {
+        if (!iso) return '';
+        try {
+          const d = parseLocalDate(iso);
+          return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+            day: 'numeric',
+            month: 'short'
+          }).format(d);
+        } catch {
+          return iso;
+        }
+      }
+
+      function formatHijri(iso) {
+        if (!iso) return '';
+        try {
+          const d = parseLocalDate(iso);
+          return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          }).format(d);
+        } catch {
+          return '';
+        }
+      }
+
+      function formatTime12(hhmm) {
+        if (!hhmm) return '';
+        const [hRaw, mRaw] = hhmm.split(':').map(Number);
+        const period = hRaw >= 12 ? 'م' : 'ص';
+        const h12 = hRaw % 12 === 0 ? 12 : hRaw % 12;
+        return `${h12}:${String(mRaw || 0).padStart(2, '0')} ${period}`;
+      }
+
+      function daysBetween(startIso, endIso) {
+        if (!startIso || !endIso) return 0;
+        const a = parseLocalDate(startIso);
+        const b = parseLocalDate(endIso);
+        return Math.round((b - a) / 86400000);
+      }
+
+      function enumerateDates(startIso, endIso) {
+        const diff = Math.max(0, Math.min(45, daysBetween(startIso, endIso)));
+        const list = [];
+        for (let i = 0; i <= diff; i++) list.push(addDaysStr(startIso, i));
+        return list;
+      }
+
+      function formatMoney(amount, currency = 'SAR') {
+        const n = Number(amount || 0);
+        return `${n.toLocaleString('ar-SA', { maximumFractionDigits: 2 })} ${currency || 'SAR'}`;
+      }
+
+      function formatMinutesOffset(min) {
+        const found = REMINDER_OFFSETS.find(o => o.min === Number(min));
+        if (found) return found.label;
+        if (min >= 60) return `قبل ${Math.round(min / 60)} ساعة`;
+        return `قبل ${min} دقيقة`;
+      }
+
+      function shiftTime(hhmm, deltaMinutes) {
+        const [h, m] = (hhmm || '09:00').split(':').map(Number);
+        let total = (h * 60 + m + deltaMinutes) % 1440;
+        if (total < 0) total += 1440;
+        return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+      }
+
+      function buildMapsSearchUrl(query, coords = null) {
+        const q = encodeURIComponent(query || '');
+        if (coords && coords.lat && coords.lng) {
+          return `https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lng}`;
+        }
+        return `https://www.google.com/maps/search/?api=1&query=${q}`;
+      }
+
+      function buildMapsDirUrl(origin, destination) {
+        return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin || '')}&destination=${encodeURIComponent(destination || '')}`;
+      }
+
+      function buildGoogleFlightsUrl(from, to, date) {
+        const q = `flights from ${from || ''} to ${to || ''} on ${date || ''}`.trim();
+        return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
+      }
+
+      function buildGoogleHotelsUrl(dest, checkIn, checkOut) {
+        const q = `hotels in ${dest || ''} ${checkIn || ''} ${checkOut || ''}`.trim();
+        return `https://www.google.com/travel/hotels?q=${encodeURIComponent(q)}`;
+      }
+
+      /* =====================================================================
+         3. SEED DATA & STORE
+         ===================================================================== */
+      function createSeedData() {
+        const today = todayStr();
+        const trip1Start = addDaysStr(today, 9);
+        const trip1End = addDaysStr(today, 12);
+        const trip2Start = addDaysStr(today, 28);
+        const trip2End = addDaysStr(today, 33);
+
+        const trip1Id = 'trip_riyadh_sar';
+        const trip2Id = 'trip_int_sample';
+        const bTrainId = 'bk_sar_1';
+        const bMuseumId = 'bk_diriyah_1';
+
+        return {
+          settings: {
+            userName: 'مسافر حائل',
+            city: 'حائل',
+            homeCoords: null,
+            theme: 'auto',
+            currency: 'SAR',
+            geminiKey: '',
+            geminiModel: 'gemini-2.5-flash',
+            aiCache: {},
+            seeded: true
+          },
+          trips: [
+            {
+              id: trip1Id,
+              title: 'رحلة الرياض بالقطار (سار)',
+              origin: 'حائل',
+              destination: 'الرياض',
+              country: 'السعودية',
+              startDate: trip1Start,
+              endDate: trip1End,
+              tripType: 'domestic',
+              transportMode: 'train',
+              budget: 3500,
+              currency: 'SAR',
+              notes: 'انطلاق من محطة قطار حائل والعودة مساء الأحد'
+            },
+            {
+              id: trip2Id,
+              title: 'إجازة جدة التاريخية والبحر',
+              origin: 'حائل',
+              destination: 'جدة',
+              country: 'السعودية',
+              startDate: trip2Start,
+              endDate: trip2End,
+              tripType: 'domestic',
+              transportMode: 'flight',
+              budget: 5200,
+              currency: 'SAR',
+              notes: 'طيران مباشر من مطار حائل الدولي'
+            }
+          ],
+          bookings: [
+            {
+              id: bTrainId,
+              tripId: trip1Id,
+              type: 'train',
+              title: 'قطار سار — درجة الأعمال',
+              from: 'محطة قطار حائل',
+              to: 'محطة الرياض',
+              date: trip1Start,
+              time: '08:30',
+              endDate: '',
+              flightNo: 'SAR-402',
+              seat: 'عربة 2 • مقعد 14A',
+              provider: 'الخطوط الحديدية السعودية (SAR)',
+              ref: 'SAR8942',
+              address: 'محطة قطار حائل، طريق القصيم',
+              linkedBookingId: '',
+              placeId: 'pl_hail_station',
+              cost: 340,
+              currency: 'SAR',
+              status: 'confirmed',
+              url: 'https://www.sar.com.sa',
+              notes: 'الحضور قبل المغادرة بـ 45 دقيقة'
+            },
+            {
+              id: 'bk_car_hail',
+              tripId: trip1Id,
+              type: 'car',
+              title: 'توصيل إلى محطة قطار حائل',
+              from: 'حي النقرة، حائل',
+              to: 'محطة قطار حائل',
+              date: trip1Start,
+              time: '07:15',
+              endDate: '',
+              flightNo: '',
+              seat: '',
+              provider: 'سيارة خاصة / أوبر',
+              ref: '',
+              address: 'محطة قطار حائل',
+              linkedBookingId: bTrainId,
+              placeId: 'pl_hail_station',
+              cost: 45,
+              currency: 'SAR',
+              status: 'confirmed',
+              url: '',
+              notes: 'مرتبط تلقائيًا بموعد قطار سار'
+            },
+            {
+              id: 'bk_hotel_riyadh',
+              tripId: trip1Id,
+              type: 'stay',
+              title: 'فندق كراون بلازا الرياض',
+              from: '',
+              to: '',
+              date: trip1Start,
+              time: '15:00',
+              endDate: trip1End,
+              flightNo: '',
+              seat: '',
+              provider: 'IHG',
+              ref: 'IHG-55210',
+              address: 'الحي الدبلوماسي، الرياض',
+              linkedBookingId: '',
+              placeId: '',
+              cost: 1650,
+              currency: 'SAR',
+              status: 'confirmed',
+              url: '',
+              notes: 'شامل الإفطار ومواقف مجانية'
+            },
+            {
+              id: bMuseumId,
+              tripId: trip1Id,
+              type: 'museum',
+              title: 'تذكرة حي الطريف التاريخي — الدرعية',
+              from: '',
+              to: '',
+              date: addDaysStr(trip1Start, 1),
+              time: '16:30',
+              endDate: '',
+              flightNo: '',
+              seat: '',
+              provider: 'بوابة الدرعية',
+              ref: 'DIR-7741',
+              address: 'الدرعية التاريخية، الرياض',
+              linkedBookingId: '',
+              placeId: 'pl_diriyah',
+              cost: 100,
+              currency: 'SAR',
+              status: 'confirmed',
+              url: 'https://www.diriyah.sa',
+              notes: 'آخر دخول قبل الإغلاق بساعة • الإغلاق 11:00 م'
+            },
+            {
+              id: 'bk_flight_jed',
+              tripId: trip2Id,
+              type: 'flight',
+              title: 'طيران ناس — مباشر',
+              from: 'حائل (HAS)',
+              to: 'جدة (JED)',
+              date: trip2Start,
+              time: '10:15',
+              endDate: '',
+              flightNo: 'XY-312',
+              seat: '6F',
+              provider: 'طيران ناس',
+              ref: 'NAS449',
+              address: 'مطار حائل الدولي',
+              linkedBookingId: '',
+              placeId: '',
+              cost: 620,
+              currency: 'SAR',
+              status: 'confirmed',
+              url: 'https://www.flynas.com',
+              notes: 'حقيبة مقصورة 7 كجم'
+            }
+          ],
+          itinerary: [
+            {
+              id: 'it_1',
+              tripId: trip1Id,
+              date: trip1Start,
+              time: '14:15',
+              title: 'الوصول لمحطة الرياض والتوجه للفندق',
+              category: 'transit',
+              placeId: '',
+              notes: 'استخدام مترو الرياض أو تطبيق توصيل'
+            },
+            {
+              id: 'it_2',
+              tripId: trip1Id,
+              date: addDaysStr(trip1Start, 1),
+              time: '16:30',
+              title: 'جولة حي الطريف ومطل البجيري',
+              category: 'museum',
+              placeId: 'pl_diriyah',
+              notes: 'حجز التذكرة مؤكد، يفضّل الحضور 4:15 م'
+            },
+            {
+              id: 'it_3',
+              tripId: trip1Id,
+              date: addDaysStr(trip1Start, 2),
+              time: '10:00',
+              title: 'المتحف الوطني السعودي ومركز الملك عبدالعزيز التاريخي',
+              category: 'museum',
+              placeId: '',
+              notes: 'التأكد من أوقات الزيارة الصباحية'
+            }
+          ],
+          packing: [
+            { id: 'pk_1', tripId: trip1Id, group: 'الوثائق والمحفظة', label: 'الهوية الوطنية / جواز السفر', qty: 1, packed: true },
+            { id: 'pk_2', tripId: trip1Id, group: 'الوثائق والمحفظة', label: 'تذكرة قطار سار في الجوال', qty: 1, packed: true },
+            { id: 'pk_3', tripId: trip1Id, group: 'الإلكترونيات', label: 'شاحن جوال + باور بانك مشحون', qty: 1, packed: false },
+            { id: 'pk_4', tripId: trip1Id, group: 'الإلكترونيات', label: 'سماعات للقطار', qty: 1, packed: false },
+            { id: 'pk_5', tripId: trip1Id, group: 'الملابس', label: 'ثوب احتياطي + شماغ وعقال', qty: 2, packed: false },
+            { id: 'pk_6', tripId: trip1Id, group: 'العناية الشخصية', label: 'عطر + أدوية شخصية', qty: 1, packed: false }
+          ],
+          documents: [
+            {
+              id: 'doc_1',
+              tripId: trip1Id,
+              title: 'الهوية الوطنية (أبشر / توكلنا)',
+              type: 'هوية وطنية',
+              docNumber: '10••••••••',
+              expiryDate: addDaysStr(today, 620),
+              notes: 'نسخة رقمية جاهزة في توكلنا'
+            },
+            {
+              id: 'doc_2',
+              tripId: trip2Id,
+              title: 'جواز السفر السعودي',
+              type: 'جواز سفر',
+              docNumber: 'P••••••••',
+              expiryDate: addDaysStr(today, 980),
+              notes: 'صالح لأكثر من 6 أشهر'
+            }
+          ],
+          expenses: [
+            { id: 'ex_1', tripId: trip1Id, title: 'تذكرة قطار سار ذهاب', category: 'flights', amount: 340, currency: 'SAR', date: today, notes: '' },
+            { id: 'ex_2', tripId: trip1Id, title: 'حجز الفندق (3 ليالٍ)', category: 'stay', amount: 1650, currency: 'SAR', date: today, notes: '' },
+            { id: 'ex_3', tripId: trip1Id, title: 'تذكرة الدرعية', category: 'tickets', amount: 100, currency: 'SAR', date: today, notes: '' }
+          ],
+          outings: [
+            {
+              id: 'out_1',
+              title: 'كشتة نفود حائل وغروب الشمس',
+              type: 'kashta',
+              date: addDaysStr(today, 3),
+              time: '15:30',
+              locationName: 'النفود الكبير — شمال حائل',
+              placeId: 'pl_nafud',
+              notes: 'قهوة وشاي على الجمر وعشاء خفيف',
+              checklist: [
+                { id: 'oc_1', label: 'عزبة القهوة والشاي والدافور', done: true },
+                { id: 'oc_2', label: 'حطب وفحم وولاعة', done: false },
+                { id: 'oc_3', label: 'فرشة أرضية وكراسي قابلة للطي', done: false },
+                { id: 'oc_4', label: 'كشاف شحن + أكياس نفايات للمحافظة على المكان', done: false }
+              ]
+            },
+            {
+              id: 'out_2',
+              title: 'جولة قصر القشلة ومتحف حائل الإقليمي',
+              type: 'heritage',
+              date: addDaysStr(today, 5),
+              time: '16:30',
+              locationName: 'وسط مدينة حائل',
+              placeId: 'pl_qishlah',
+              notes: 'التأكد من ساعات الفتح المسائية قبل التحرك',
+              checklist: [
+                { id: 'oc_5', label: 'حجز/تأكيد أوقات الدخول', done: false },
+                { id: 'oc_6', label: 'قهوة مختصة بعدها في المنطقة التاريخية', done: false }
+              ]
+            }
+          ],
+          places: [
+            {
+              id: 'pl_hail_station',
+              name: 'محطة قطار حائل (SAR)',
+              category: 'service',
+              city: 'حائل',
+              address: 'طريق القصيم، شرق حائل',
+              hours: 'حسب جدول الرحلات (يُفتح قبل الرحلة بساعتين)',
+              entryFee: 'مواقف متاحة',
+              coords: { lat: 27.4938, lng: 41.7875 },
+              mapUrl: '',
+              notes: 'بوابة المغادرة الرئيسية لقطار الشمال',
+              favorite: true
+            },
+            {
+              id: 'pl_qishlah',
+              name: 'قصر القشلة التاريخي',
+              category: 'museum',
+              city: 'حائل',
+              address: 'وسط حائل',
+              hours: '9:00 ص – 12:00 م • 4:00 م – 9:00 م',
+              entryFee: 'مجاني / رمزي',
+              coords: { lat: 27.5236, lng: 41.6966 },
+              mapUrl: '',
+              notes: 'من أبرز المعالم الطينية التاريخية في حائل',
+              favorite: true
+            },
+            {
+              id: 'pl_aareif',
+              name: 'قلعة أعيرف التاريخية',
+              category: 'museum',
+              city: 'حائل',
+              address: 'جبل أعيرف، حائل',
+              hours: '8:00 ص – 10:00 م',
+              entryFee: 'مجاني',
+              coords: { lat: 27.5192, lng: 41.6914 },
+              mapUrl: '',
+              notes: 'إطلالة بانورامية رائعة على حائل وقت الغروب',
+              favorite: true
+            },
+            {
+              id: 'pl_nafud',
+              name: 'مدخل النفود الكبير (طريق جبة)',
+              category: 'kashtaSpot',
+              city: 'حائل',
+              address: 'طريق حائل – جبة السريع',
+              hours: 'مفتوح 24 ساعة',
+              entryFee: 'مجاني',
+              coords: { lat: 27.8842, lng: 41.4510 },
+              mapUrl: '',
+              notes: 'كثبان رملية نظيفة وقريبة للطلعات العائلية',
+              favorite: true
+            },
+            {
+              id: 'pl_diriyah',
+              name: 'حي الطريف التاريخي ومطل البجيري',
+              category: 'museum',
+              city: 'الرياض',
+              address: 'الدرعية، الرياض',
+              hours: '10:00 ص – 11:00 م (آخر دخول 10:00 م)',
+              entryFee: '50 – 100 ريال (تُسترد كمشتريات)',
+              coords: { lat: 24.7336, lng: 46.5731 },
+              mapUrl: '',
+              notes: 'يلزم حجز مسبق عبر منصة الدرعية',
+              favorite: false
+            }
+          ],
+          reminders: [
+            {
+              id: 'rem_1',
+              title: 'التوجه لمحطة قطار حائل (قبل الرحلة بساعة)',
+              dueDate: trip1Start,
+              dueTime: '07:15',
+              offsetMinutes: 30,
+              linkedType: 'booking',
+              linkedId: bTrainId,
+              done: false,
+              notes: 'تأكد من شحن الجوال وإبراز التذكرة'
+            },
+            {
+              id: 'rem_2',
+              title: 'حجز تذكرة المتحف الوطني بالرياض',
+              dueDate: addDaysStr(trip1Start, 1),
+              dueTime: '20:00',
+              offsetMinutes: 60,
+              linkedType: 'trip',
+              linkedId: trip1Id,
+              done: false,
+              notes: 'تحقق من أوقات الزيارة وتوافر التذاكر'
+            }
+          ]
+        };
+      }
+
+      const Store = {
+        data: null,
+        listeners: [],
+
+        init() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              const base = createSeedData();
+              this.data = {
+                settings: { ...base.settings, ...(parsed.settings || {}) },
+                trips: Array.isArray(parsed.trips) ? parsed.trips : base.trips,
+                bookings: Array.isArray(parsed.bookings) ? parsed.bookings : base.bookings,
+                itinerary: Array.isArray(parsed.itinerary) ? parsed.itinerary : base.itinerary,
+                packing: Array.isArray(parsed.packing) ? parsed.packing : base.packing,
+                documents: Array.isArray(parsed.documents) ? parsed.documents : base.documents,
+                expenses: Array.isArray(parsed.expenses) ? parsed.expenses : base.expenses,
+                outings: Array.isArray(parsed.outings) ? parsed.outings : base.outings,
+                places: Array.isArray(parsed.places) ? parsed.places : base.places,
+                reminders: Array.isArray(parsed.reminders) ? parsed.reminders : base.reminders
+              };
+            } else {
+              this.data = createSeedData();
+              this.persist();
+            }
+          } catch {
+            this.data = createSeedData();
+          }
+          this.applyTheme();
+        },
+
+        persist() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+          } catch (e) {
+            showToast('تعذّر الحفظ في ذاكرة المتصفح');
+          }
+        },
+
+        applyTheme() {
+          const theme = this.data?.settings?.theme || 'auto';
+          document.documentElement.setAttribute('data-theme', theme);
+        },
+
+        subscribe(fn) {
+          this.listeners.push(fn);
+        },
+
+        notify() {
+          this.persist();
+          this.listeners.forEach(fn => fn(this.data));
+        },
+
+        list(col) {
+          return this.data[col] || [];
+        },
+
+        get(col, id) {
+          return (this.data[col] || []).find(item => item.id === id) || null;
+        },
+
+        save(col, item) {
+          const arr = this.data[col];
+          if (!arr) return null;
+          const idx = arr.findIndex(x => x.id === item.id);
+          let oldItem = null;
+          if (idx >= 0) {
+            oldItem = { ...arr[idx] };
+            arr[idx] = { ...arr[idx], ...item };
+          } else {
+            item.id = item.id || uid(col.slice(0, 3));
+            arr.push(item);
+          }
+
+          if (col === 'bookings') {
+            this.syncBookingAutomations(item, oldItem);
+          }
+
+          this.notify();
+          return item;
+        },
+
+        remove(col, id) {
+          if (!this.data[col]) return;
+          this.data[col] = this.data[col].filter(x => x.id !== id);
+          if (col === 'trips') {
+            ['bookings', 'itinerary', 'packing', 'documents', 'expenses'].forEach(c => {
+              this.data[c] = this.data[c].filter(x => x.tripId !== id);
+            });
+          }
+          if (col === 'bookings') {
+            this.data.reminders = this.data.reminders.filter(r => !(r.linkedType === 'booking' && r.linkedId === id));
+          }
+          this.notify();
+        },
+
+        updateSettings(patch) {
+          this.data.settings = { ...this.data.settings, ...patch };
+          this.applyTheme();
+          this.notify();
+        },
+
+        syncBookingAutomations(booking, oldBooking) {
+          if (booking.cost && Number(booking.cost) > 0 && booking.tripId) {
+            const expId = `exp_bk_${booking.id}`;
+            const catMap = {
+              flight: 'flights', train: 'flights', stay: 'stay',
+              car: 'transit', transit: 'transit',
+              museum: 'tickets', park: 'tickets', activity: 'tickets'
+            };
+            const existingExp = this.data.expenses.find(e => e.id === expId);
+            const expObj = {
+              id: expId,
+              tripId: booking.tripId,
+              title: booking.title || BOOKING_TYPES[booking.type]?.name || 'حجز',
+              category: catMap[booking.type] || 'other',
+              amount: Number(booking.cost),
+              currency: booking.currency || 'SAR',
+              date: booking.date || todayStr(),
+              notes: 'مزامن تلقائيًا من الحجز'
+            };
+            if (existingExp) Object.assign(existingExp, expObj);
+            else this.data.expenses.push(expObj);
+          }
+
+          if (oldBooking && (oldBooking.date !== booking.date || oldBooking.time !== booking.time)) {
+            this.data.bookings.forEach(other => {
+              if (other.linkedBookingId === booking.id) {
+                other.date = booking.date;
+                if (booking.time) other.time = shiftTime(booking.time, -75);
+              }
+            });
+
+            this.data.reminders.forEach(rem => {
+              if (rem.linkedType === 'booking' && rem.linkedId === booking.id) {
+                rem.dueDate = booking.date;
+                if (booking.time) rem.dueTime = shiftTime(booking.time, -60);
+              }
+            });
+
+            this.data.itinerary.forEach(it => {
+              if (it.linkedBookingId === booking.id) {
+                it.date = booking.date;
+                if (booking.time) it.time = booking.time;
+              }
+            });
+          }
+
+          if (!oldBooking && booking.date && booking.status !== 'cancelled') {
+            const remId = `rem_bk_${booking.id}`;
+            if (!this.data.reminders.some(r => r.id === remId)) {
+              const leadMin = (booking.type === 'flight' || booking.type === 'train') ? 90 : 45;
+              this.data.reminders.push({
+                id: remId,
+                title: `موعد ${booking.title || BOOKING_TYPES[booking.type]?.name || 'الحجز'}`,
+                dueDate: booking.date,
+                dueTime: booking.time ? shiftTime(booking.time, -leadMin) : '09:00',
+                offsetMinutes: 30,
+                linkedType: 'booking',
+                linkedId: booking.id,
+                done: false,
+                notes: booking.ref ? `مرجع الحجز: ${booking.ref}` : ''
+              });
+            }
+          }
+        }
+      };
+
+      /* =====================================================================
+         4. UI STATE
+         ===================================================================== */
+      const UI = {
+        tab: 'today',
+        selectedTripId: null,
+        tripSubtab: 'overview',
+        outingFilter: 'all',
+        placeFilter: 'all',
+        reminderFilter: 'upcoming',
+        searchQuery: ''
+      };
+
+      function showToast(msg, iconName = 'check') {
+        const root = document.getElementById('toast-root');
+        if (!root) return;
+        root.innerHTML = `<div class="toast">${ico(iconName, 'ico-sm')}<span>${esc(msg)}</span></div>`;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { root.innerHTML = ''; }, 2700);
+      }
+
+      function openSheet({ title, body, footer = '', onMount = null }) {
+        const root = document.getElementById('sheet-root');
+        const id = uid('sheet');
+        const wrap = document.createElement('div');
+        wrap.className = 'sheet-backdrop';
+        wrap.id = id;
+        wrap.innerHTML = `
+          <div class="sheet" role="dialog" aria-modal="true">
+            <div class="sheet-head">
+              <h3 class="sheet-title">${esc(title)}</h3>
+              <button class="icon-btn" data-close-sheet aria-label="إغلاق">${ico('close', 'ico-sm')}</button>
+            </div>
+            <div class="sheet-body">${body}</div>
+            ${footer ? `<div class="sheet-foot">${footer}</div>` : ''}
+          </div>
+        `;
+        wrap.addEventListener('click', (e) => {
+          if (e.target === wrap || e.target.closest('[data-close-sheet]')) {
+            closeSheet(id);
+          }
+        });
+        root.appendChild(wrap);
+        if (typeof onMount === 'function') onMount(wrap, () => closeSheet(id));
+        return id;
+      }
+
+      function closeSheet(id) {
+        if (id) {
+          const el = document.getElementById(id);
+          if (el) el.remove();
+        } else {
+          const last = document.getElementById('sheet-root')?.lastElementChild;
+          if (last) last.remove();
+        }
+      }
+
+      /* =====================================================================
+         5. CALENDAR (.ICS) & GEMINI AI INTEGRATION
+         ===================================================================== */
+      function downloadICS({ title, date, time = '09:00', durationMin = 60, location = '', description = '', reminderMin = 60 }) {
+        const start = combineDateTime(date, time);
+        if (!start) {
+          showToast('حدّد التاريخ أولًا');
+          return;
+        }
+        const end = new Date(start.getTime() + durationMin * 60000);
+        const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+        const clean = (s) => String(s || '').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,');
+
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Rahhal Travel Planner//AR',
+          'BEGIN:VEVENT',
+          `UID:${uid('ics')}@rahhal.app`,
+          `DTSTAMP:${fmt(new Date())}`,
+          `DTSTART:${fmt(start)}`,
+          `DTEND:${fmt(end)}`,
+          `SUMMARY:${clean(title)}`,
+          location ? `LOCATION:${clean(location)}` : '',
+          description ? `DESCRIPTION:${clean(description)}` : '',
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${clean(title)}`,
+          `TRIGGER:-PT${Math.max(0, Number(reminderMin) || 30)}M`,
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].filter(Boolean).join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${(title || 'rahhal-event').slice(0, 28)}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('تم تنزيل ملف التقويم والتنبيه (.ics)');
+      }
+
+      async function callGeminiJSON(promptText, abortController, useCache = true) {
+        const settings = Store.data.settings;
+        const apiKey = (settings.geminiKey || '').trim();
+        if (!apiKey) {
+          throw new Error('NO_KEY');
+        }
+
+        const cacheKey = `${settings.geminiModel || 'gemini-2.5-flash'}::${promptText}`;
+        if (useCache && settings.aiCache && settings.aiCache[cacheKey]) {
+          return settings.aiCache[cacheKey];
+        }
+
+        const model = settings.geminiModel || 'gemini-2.5-flash';
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: abortController?.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              temperature: 0.5,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`API_ERROR_${res.status}: ${errText.slice(0, 120)}`);
+        }
+
+        const json = await res.json();
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+
+        if (useCache) {
+          const nextCache = { ...(Store.data.settings.aiCache || {}), [cacheKey]: parsed };
+          const keys = Object.keys(nextCache);
+          if (keys.length > 25) delete nextCache[keys[0]];
+          Store.updateSettings({ aiCache: nextCache });
+        }
+
+        return parsed;
+      }
+
+      function openChecklistPickerSheet({ title, notice = '', items, onConfirm }) {
+        openSheet({
+          title,
+          body: `
+            ${notice ? `<div class="callout palm mb-12">${ico('sparkle')}<div>${esc(notice)}</div></div>` : ''}
+            <div class="card" id="ai-pick-list">
+              ${items.map((it, idx) => `
+                <div class="check-row" data-pick-idx="${idx}" style="cursor:pointer;">
+                  <div class="check-box ${it.checked !== false ? 'checked' : ''}">${ico('check', 'ico-sm')}</div>
+                  <div style="flex:1;min-width:0;">
+                    <div class="check-title">${esc(it.label)}</div>
+                    ${it.sub ? `<div class="text-xs text-muted">${esc(it.sub)}</div>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `,
+          footer: `
+            <button class="btn btn-primary btn-block" id="ai-pick-save">أضف العناصر المحددة</button>
+          `,
+          onMount: (el, close) => {
+            const state = items.map(it => it.checked !== false);
+            el.querySelectorAll('[data-pick-idx]').forEach(row => {
+              row.addEventListener('click', () => {
+                const i = Number(row.dataset.pickIdx);
+                state[i] = !state[i];
+                row.querySelector('.check-box').classList.toggle('checked', state[i]);
+              });
+            });
+            el.querySelector('#ai-pick-save').addEventListener('click', () => {
+              const selected = items.filter((_, i) => state[i]);
+              close();
+              if (selected.length) onConfirm(selected);
+              else showToast('لم يتم تحديد أي عنصر');
+            });
+          }
+        });
+      }
+
+      function runAiHelper({ title, prompt, mapToItems, onConfirm }) {
+        const settings = Store.data.settings;
+        if (!settings.geminiKey) {
+          openSheet({
+            title: 'مفتاح Gemini مطلوب للمساعد الذكي',
+            body: `
+              <div class="callout saffron mb-12">
+                ${ico('sparkle')}
+                <div>التطبيق يعمل بالكامل بدون إنترنت، ولتفعيل اقتراحات <strong>Gemini</strong> (المهام، الأماكن، المسارات، ومقترحات الطلعات) أضف مفتاح Google AI Studio الخاص بك.</div>
+              </div>
+              <button class="btn btn-primary btn-block" id="go-ai-settings">إعداد مفتاح Gemini الآن</button>
+            `,
+            onMount: (el, close) => {
+              el.querySelector('#go-ai-settings').addEventListener('click', () => {
+                close();
+                openGeminiSettingsSheet();
+              });
+            }
+          });
+          return;
+        }
+
+        const controller = new AbortController();
+        const loadingId = openSheet({
+          title,
+          body: `
+            <div style="padding:28px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+              <div class="spinner"></div>
+              <div class="fw-bold">جاري تجهيز اقتراحات Gemini...</div>
+              <div class="text-xs text-muted">ستُعرض لك لتختار منها قبل أي إضافة</div>
+              <button class="btn btn-plain btn-sm mt-8" id="cancel-ai-req">إلغاء الطلب</button>
+            </div>
+          `,
+          onMount: (el, close) => {
+            el.querySelector('#cancel-ai-req').addEventListener('click', () => {
+              controller.abort();
+              close();
+            });
+          }
+        });
+
+        callGeminiJSON(prompt, controller, true)
+          .then(data => {
+            closeSheet(loadingId);
+            const items = mapToItems(data);
+            if (!items || !items.length) {
+              showToast('لم يُرجع Gemini اقتراحات، حاول مرة أخرى');
+              return;
+            }
+            openChecklistPickerSheet({
+              title,
+              notice: 'راجع الاقتراحات التالية وأزل علامة الصح عن أي عنصر لا يناسبك:',
+              items,
+              onConfirm
+            });
+          })
+          .catch(err => {
+            if (controller.signal.aborted) return;
+            closeSheet(loadingId);
+            showToast('تعذّر الاتصال بـ Gemini — تحقق من المفتاح أو الإنترنت');
+            console.error(err);
+          });
+      }
+
+      /* =====================================================================
+         6. EMAIL BOOKING IMPORTER (TripIt-style + Smart Update + Security)
+         ===================================================================== */
+      function sanitizeEmailText(rawText) {
+        let text = String(rawText || '').slice(0, 18000);
+        text = text.replace(/\b(?:\d[ -]*?){13,19}\b/g, '[بطاقة محجوبة]');
+        text = text.replace(/\b(?:cvv|cvc|pin|otp|كلمة المرور|رمز التحقق)\s*[:：]?\s*\d{3,8}\b/gi, '[رمز محجوب]');
+        text = text.replace(/\b(?:رقم الهوية|رقم الجواز|passport\s*no|national\s*id)\s*[:：#]?\s*[A-Z0-9]{6,14}\b/gi, '[وثيقة محجوبة]');
+        return text.trim();
+      }
+
+      function heuristicParseBookings(rawText, defaultTrip) {
+        const results = [];
+        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const joined = lines.join(' \n ');
+
+        let type = 'other';
+        if (/\b(flight|airline|boarding|pnr|flynas|saudia|flyadeal|طيران|رحلة جوية|مطار|صعود الطائرة)\b/i.test(joined)) type = 'flight';
+        else if (/\b(train|sar|railway|قطار|سار|محطة القطار)\b/i.test(joined)) type = 'train';
+        else if (/\b(hotel|check-in|check-out|resort|booking\.com|agoda|فندق|إقامة|تسجيل الدخول|ليال)\b/i.test(joined)) type = 'stay';
+        else if (/\b(car rental|hertz|budget|avis|سيارة|تأجير|توصيل)\b/i.test(joined)) type = 'car';
+        else if (/\b(museum|ticket|entry|diriyah|متحف|تذكرة|دخول|فعالية)\b/i.test(joined)) type = 'museum';
+
+        const refMatch = joined.match(/\b(?:PNR|Booking\s*(?:Ref|Reference|ID|Code)|Confirmation(?:\s*Number)?|مرجع الحجز|رقم الحجز)\s*[:：#-]?\s*([A-Z0-9]{5,12})\b/i);
+        const refVal = refMatch ? refMatch[1].toUpperCase() : '';
+
+        const flightMatch = joined.match(/\b([A-Z]{2,3}\s*-?\s*\d{2,4})\b/);
+        const flightNoVal = flightMatch ? flightMatch[1].replace(/\s+/g, '') : '';
+
+        let isoDate = defaultTrip?.startDate || todayStr();
+        const isoMatch = joined.match(/\b(20\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\d|3[01])\b/);
+        if (isoMatch) {
+          isoDate = `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, '0')}-${String(isoMatch[3]).padStart(2, '0')}`;
+        }
+
+        const timeMatch = joined.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        const timeVal = timeMatch ? `${String(timeMatch[1]).padStart(2, '0')}:${timeMatch[2]}` : '';
+
+        const priceMatch = joined.match(/\b(\d{2,6}(?:\.\d{1,2})?)\s*(SAR|USD|EUR|AED|GBP|ريال|دولار)\b/i);
+        const rawCost = priceMatch ? Number(priceMatch[1]) : 0;
+        const curRaw = priceMatch ? priceMatch[2].toUpperCase() : 'SAR';
+        const curVal = curRaw === 'ريال' ? 'SAR' : (curRaw === 'دولار' ? 'USD' : curRaw);
+
+        const urlMatch = joined.match(/https?:\/\/[^\s"'<>]+/i);
+        const safeLink = urlMatch ? safeUrl(urlMatch[0]) : '';
+
+        const isCancelled = /\b(cancel+ed|cancellation|ملغي|ملغى|تم الإلغاء)\b/i.test(joined);
+        const isModified = /\b(schedule change|time change|delayed|rescheduled|updated|modified|تعديل|تغيير موعد|تأخير|تحديث الحجز)\b/i.test(joined);
+
+        const firstLine = lines.find(l => l.length > 4 && !/^https?:\/\//i.test(l) && !/^الموضوع:/i.test(l)) || '';
+        const titleVal = firstLine.replace(/^الموضوع:\s*/i, '').slice(0, 80) || BOOKING_TYPES[type]?.name || 'حجز من الإيميل';
+
+        results.push({
+          type,
+          title: titleVal,
+          from: type === 'flight' || type === 'train' ? (defaultTrip?.origin || 'حائل') : '',
+          to: type === 'flight' || type === 'train' ? (defaultTrip?.destination || '') : '',
+          date: isoDate,
+          time: timeVal,
+          endDate: '',
+          flightNo: flightNoVal,
+          provider: '',
+          ref: refVal,
+          address: type !== 'flight' ? (defaultTrip?.destination || '') : '',
+          cost: rawCost > 0 ? rawCost : '',
+          currency: curVal,
+          status: isCancelled ? 'cancelled' : 'confirmed',
+          changeNote: isCancelled ? 'إلغاء حجز' : (isModified ? 'تعديل موعد/بيانات' : ''),
+          url: safeLink,
+          notes: 'مستخرج من رسالة إيميل'
+        });
+        return results;
+      }
+
+      function findMatchingExistingBooking(parsed, chosenTrip) {
+        const allBookings = Store.list('bookings').filter(b => !chosenTrip || b.tripId === chosenTrip.id || !b.tripId);
+        if (parsed.ref) {
+          const byRef = allBookings.find(b => b.ref && b.ref.trim().toUpperCase() === parsed.ref.trim().toUpperCase());
+          if (byRef) return byRef;
+        }
+        if (parsed.type === 'flight' && parsed.flightNo) {
+          const byFlight = allBookings.find(b => b.type === 'flight' && b.flightNo && b.flightNo.replace(/\s+/g, '').toUpperCase() === parsed.flightNo.replace(/\s+/g, '').toUpperCase());
+          if (byFlight) return byFlight;
+        }
+        if (parsed.type === 'stay' && parsed.title) {
+          const cleanTitle = parsed.title.trim().toLowerCase();
+          const byStay = allBookings.find(b => b.type === 'stay' && b.title && (b.title.trim().toLowerCase() === cleanTitle || (b.date && b.date === parsed.date)));
+          if (byStay) return byStay;
+        }
+        return null;
+      }
+
+      function presentParsedEmailBookings(parsedItems, chosenTrip, settings) {
+        if (!parsedItems.length) {
+          showToast('ما قدرنا نطلع حجز واضح من النص، جرّب تضيفه يدويًا');
+          return;
+        }
+        const enriched = parsedItems.map(it => ({
+          ...it,
+          matchedExisting: findMatchingExistingBooking(it, chosenTrip)
+        }));
+
+        openChecklistPickerSheet({
+          title: 'راجع الحجوزات والتحديثات من الإيميل',
+          notice: `تم استخراج ${enriched.length} ${enriched.length === 1 ? 'حجز' : 'حجوزات'}. إذا كان الحجز موجودًا مسبقًا سيُحدَّث تلقائيًا مع المواصلات والجدول المرتبطين به.`,
+          items: enriched.map(it => {
+            const badge = it.status === 'cancelled'
+              ? '⚠️ إلغاء حجز'
+              : (it.matchedExisting ? '🔄 تحديث حجز موجود' : '✨ حجز جديد');
+            return {
+              label: `${badge}: ${it.title || `${it.from} ← ${it.to}`}`,
+              sub: [
+                BOOKING_TYPES[it.type]?.name || 'حجز',
+                (it.from && it.to) ? `${it.from} ← ${it.to}` : '',
+                it.date ? formatGregShort(it.date) : '',
+                it.time ? formatTime12(it.time) : '',
+                it.ref ? `مرجع ${it.ref}` : '',
+                it.changeNote || '',
+                it.cost ? formatMoney(it.cost, it.currency) : ''
+              ].filter(Boolean).join(' • '),
+              checked: true,
+              raw: it
+            };
+          }),
+          onConfirm: (selected) => {
+            let updatedCount = 0;
+            let addedCount = 0;
+            let cancelledCount = 0;
+            const changeSummary = [];
+
+            selected.forEach(s => {
+              const r = s.raw;
+              const existing = r.matchedExisting;
+              if (existing) {
+                const diffs = [];
+                if (r.status === 'cancelled' && existing.status !== 'cancelled') diffs.push('تم إلغاء الحجز');
+                if (r.date && existing.date && r.date !== existing.date) diffs.push(`التاريخ: ${formatGregShort(existing.date)} ← ${formatGregShort(r.date)}`);
+                if (r.time && existing.time && r.time !== existing.time) diffs.push(`الوقت: ${formatTime12(existing.time)} ← ${formatTime12(r.time)}`);
+                if (r.endDate && existing.endDate && r.endDate !== existing.endDate) diffs.push(`المغادرة: ${formatGregShort(r.endDate)}`);
+
+                Store.save('bookings', {
+                  ...existing,
+                  tripId: existing.tripId || (chosenTrip ? chosenTrip.id : ''),
+                  title: r.title || existing.title,
+                  from: r.from || existing.from,
+                  to: r.to || existing.to,
+                  date: r.date || existing.date,
+                  time: r.time || existing.time,
+                  endDate: r.endDate || existing.endDate,
+                  flightNo: r.flightNo || existing.flightNo,
+                  provider: r.provider || existing.provider,
+                  ref: r.ref || existing.ref,
+                  address: r.address || existing.address,
+                  cost: r.cost || existing.cost,
+                  currency: r.currency || existing.currency,
+                  status: r.status || existing.status,
+                  url: safeUrl(r.url) || existing.url,
+                  notes: [existing.notes, r.changeNote ? `تحديث إيميل: ${r.changeNote}` : 'محدّث من الإيميل'].filter(Boolean).join(' • ')
+                });
+
+                if (r.status === 'cancelled') cancelledCount++;
+                else updatedCount++;
+                if (diffs.length) changeSummary.push(`${r.title || existing.title}: ${diffs.join('، ')}`);
+              } else {
+                Store.save('bookings', {
+                  tripId: chosenTrip ? chosenTrip.id : '',
+                  type: r.type,
+                  title: r.title,
+                  from: r.from || (r.type === 'train' ? (settings.city || 'حائل') : ''),
+                  to: r.to,
+                  date: r.date,
+                  time: r.time,
+                  endDate: r.endDate,
+                  flightNo: r.flightNo,
+                  seat: '',
+                  provider: r.provider,
+                  ref: r.ref,
+                  address: r.address,
+                  linkedBookingId: '',
+                  placeId: '',
+                  cost: r.cost,
+                  currency: r.currency || 'SAR',
+                  status: r.status || 'confirmed',
+                  url: safeUrl(r.url),
+                  notes: r.notes || 'مستخرج من الإيميل'
+                });
+                addedCount++;
+              }
+            });
+
+            if (changeSummary.length) {
+              openSheet({
+                title: 'تم تحديث حجوزاتك تلقائيًا',
+                body: `
+                  <div class="callout saffron mb-12">
+                    ${ico('bell')}
+                    <div>
+                      <strong>تنبيه تغيير الحجز:</strong> تم تحديث الحجوزات ومزامنة مواعيد التنقل والجدول المرتبطة بها تلقائيًا.
+                    </div>
+                  </div>
+                  <div class="stack">
+                    ${changeSummary.map(line => `<div class="card card-pad" style="font-size:13.5px;font-weight:600;">${esc(line)}</div>`).join('')}
+                  </div>
+                `,
+                footer: `<button class="btn btn-primary btn-block" data-close-sheet>تم، شكرًا</button>`
+              });
+            } else {
+              const parts = [];
+              if (addedCount) parts.push(`إضافة ${addedCount}`);
+              if (updatedCount) parts.push(`تحديث ${updatedCount}`);
+              if (cancelledCount) parts.push(`إلغاء ${cancelledCount}`);
+              showToast(`تم ${parts.join(' و ')} من الإيميل`);
+            }
+          }
+        });
+      }
+
+      function openEmailImportSheet(defaultTripId = '') {
+        const trips = Store.list('trips');
+        const settings = Store.data.settings;
+        openSheet({
+          title: 'استيراد حجز أو تعديل من الإيميل',
+          body: `
+            <div class="form-stack">
+              <div class="callout palm">
+                ${ico('shield')}
+                <div>
+                  <strong>خصوصية وأمان (بأسلوب TripIt):</strong> لا يتطلب التطبيق صلاحية الدخول لصندوق بريدك بالكامل. ألصق نص رسالة التأكيد أو التعديل (طيران، فندق، قطار، تذكرة) أو ارفع ملف <code>.eml</code>، وسيتم حجب أرقام البطاقات والهوية تلقائيًا ومطابقة رقم الحجز لتحديث الحجوزات الموجودة.
+                </div>
+              </div>
+
+              <div class="field">
+                <label>ربط بالرحلة</label>
+                <select class="select" id="em-trip">
+                  <option value="">بدون رحلة محددة (تذاكر عامة)</option>
+                  ${trips.map(t => `<option value="${t.id}" ${t.id === defaultTripId ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="row-between">
+                <span class="text-xs text-muted">الصق نص الإيميل أو ارفع ملف رسالة (.eml / .txt):</span>
+                <label class="btn btn-plain btn-sm" style="cursor:pointer;">
+                  ${ico('upload', 'ico-sm')} رفع ملف إيميل
+                  <input type="file" id="em-file" accept=".eml,.txt,text/plain,message/rfc822" hidden />
+                </label>
+              </div>
+
+              <div class="field">
+                <textarea class="textarea" id="em-text" style="min-height:145px;" placeholder="مثال:
+تأكيد حجز طيران ناس — رقم الحجز NAS449
+رحلة XY-312 من حائل (HAS) إلى جدة (JED)
+التاريخ: 2026-12-20 الساعة 10:15
+أو رسالة تعديل موعد حجز فندق / طيران..."></textarea>
+              </div>
+            </div>
+          `,
+          footer: `
+            <button class="btn btn-primary btn-block" id="em-parse-btn">${ico('sparkle', 'ico-sm')} استخراج وتحديث الحجوزات</button>
+          `,
+          onMount: (el, close) => {
+            const textEl = el.querySelector('#em-text');
+            el.querySelector('#em-file').addEventListener('change', (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                textEl.value = String(reader.result || '').slice(0, 18000);
+                showToast('تم تحميل نص رسالة الإيميل');
+              };
+              reader.readAsText(f);
+            });
+
+            el.querySelector('#em-parse-btn').addEventListener('click', async () => {
+              const raw = textEl.value.trim();
+              if (raw.length < 12) {
+                showToast('ألصق نص رسالة الحجز أولًا');
+                return;
+              }
+              const tripId = el.querySelector('#em-trip').value;
+              const chosenTrip = tripId ? Store.get('trips', tripId) : null;
+              const sanitized = sanitizeEmailText(raw);
+
+              if (!settings.geminiKey) {
+                close();
+                const parsed = heuristicParseBookings(sanitized, chosenTrip);
+                presentParsedEmailBookings(parsed, chosenTrip, settings);
+                return;
+              }
+
+              const controller = new AbortController();
+              const loadId = openSheet({
+                title: 'تحليل رسالة الإيميل',
+                body: `
+                  <div style="padding:26px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+                    <div class="spinner"></div>
+                    <div class="fw-bold">جاري استخراج تفاصيل الحجز والتعديلات بأمان...</div>
+                    <button class="btn btn-plain btn-sm mt-8" id="cancel-em-ai">إلغاء</button>
+                  </div>
+                `,
+                onMount: (lEl, lClose) => {
+                  lEl.querySelector('#cancel-em-ai').addEventListener('click', () => {
+                    controller.abort();
+                    lClose();
+                  });
+                }
+              });
+
+              const prompt = `استخرج جميع حجوزات السفر أو الفنادق أو التنقل أو التذاكر من نص الإيميل التالي بدون أي بيانات شخصية أو بنكية حساسة.
+حدّد بدقة إذا كانت الرسالة إلغاء حجز (status: "cancelled") أو تعديل موعد/بيانات (changeNote).
+النص:
+"""
+${sanitized}
+"""
+أعد مصفوفة JSON فقط بهذا الشكل:
+[{"type":"flight|train|stay|car|transit|museum|park|activity|insurance|other","title":"...","from":"...","to":"...","date":"YYYY-MM-DD","time":"HH:MM","endDate":"YYYY-MM-DD","flightNo":"...","provider":"...","ref":"...","address":"...","cost":0,"currency":"SAR","status":"confirmed|cancelled","changeNote":"تعديل موعد أو إلغاء إن وجد","url":"https://...","notes":"..."}]`;
+
+              try {
+                const items = await callGeminiJSON(prompt, controller, false);
+                closeSheet(loadId);
+                close();
+                const normalized = (items || []).slice(0, 12).map(it => ({
+                  type: BOOKING_TYPES[it.type] ? it.type : 'other',
+                  title: String(it.title || '').trim().slice(0, 100),
+                  from: String(it.from || '').trim().slice(0, 50),
+                  to: String(it.to || '').trim().slice(0, 50),
+                  date: /^\d{4}-\d{2}-\d{2}$/.test(it.date || '') ? it.date : (chosenTrip?.startDate || todayStr()),
+                  time: /^\d{2}:\d{2}$/.test(it.time || '') ? it.time : '',
+                  endDate: /^\d{4}-\d{2}-\d{2}$/.test(it.endDate || '') ? it.endDate : '',
+                  flightNo: String(it.flightNo || '').trim().toUpperCase().slice(0, 20),
+                  provider: String(it.provider || '').trim().slice(0, 60),
+                  ref: String(it.ref || '').trim().toUpperCase().slice(0, 30),
+                  address: String(it.address || '').trim().slice(0, 100),
+                  cost: Number(it.cost) > 0 ? Number(it.cost) : '',
+                  currency: String(it.currency || chosenTrip?.currency || 'SAR').trim().toUpperCase().slice(0, 6),
+                  status: it.status === 'cancelled' ? 'cancelled' : 'confirmed',
+                  changeNote: String(it.changeNote || '').trim().slice(0, 60),
+                  url: safeUrl(it.url),
+                  notes: String(it.notes || '').trim().slice(0, 160)
+                })).filter(x => x.title || (x.from && x.to));
+
+                presentParsedEmailBookings(normalized.length ? normalized : heuristicParseBookings(sanitized, chosenTrip), chosenTrip, settings);
+              } catch (err) {
+                if (controller.signal.aborted) return;
+                closeSheet(loadId);
+                close();
+                presentParsedEmailBookings(heuristicParseBookings(sanitized, chosenTrip), chosenTrip, settings);
+              }
+            });
+          }
+        });
+      }
+
+      /* =====================================================================
+         7. REUSABLE CARD RENDERERS
+         ===================================================================== */
+      function renderBoardingCard(b) {
+        const meta = BOOKING_TYPES[b.type] || BOOKING_TYPES.flight;
+        const isCancelled = b.status === 'cancelled';
+        const linked = b.linkedBookingId ? Store.get('bookings', b.linkedBookingId) : null;
+        const flightStatusUrl = (b.type === 'flight' && b.flightNo)
+          ? `https://www.google.com/search?q=${encodeURIComponent(b.flightNo + ' flight status')}`
+          : '';
+        return `
+          <div class="boarding ${isCancelled ? 'is-cancelled' : ''}">
+            <div class="boarding-top">
+              <div class="boarding-badge" style="color:${meta.color};">${ico(meta.icon, 'ico-sm')} ${esc(meta.name)}${b.flightNo ? ` • ${esc(b.flightNo)}` : ''}</div>
+              <div class="boarding-actions">
+                ${flightStatusUrl ? `<a class="btn btn-plain btn-sm" style="min-height:32px;padding:0 10px;font-size:12px;" href="${flightStatusUrl}" target="_blank" rel="noopener noreferrer">${ico('external', 'ico-sm')} حالة الرحلة</a>` : ''}
+                <button class="icon-btn" style="width:32px;height:32px;" data-ics-booking="${b.id}" title="أضف للتقويم">${ico('calendar', 'ico-sm')}</button>
+                <button class="icon-btn" style="width:32px;height:32px;" data-edit-booking="${b.id}" title="تعديل">${ico('edit', 'ico-sm')}</button>
+              </div>
+            </div>
+            <div class="boarding-route">
+              <div>
+                <div class="route-city">${esc(b.from || 'نقطة الانطلاق')}</div>
+                <div class="route-sub">${b.time ? formatTime12(b.time) : ''}</div>
+              </div>
+              <div class="route-mid">
+                ${ico(meta.icon, 'ico-sm')}
+                <span>${b.date ? formatGregShort(b.date) : ''}</span>
+              </div>
+              <div style="text-align:end;">
+                <div class="route-city">${esc(b.to || 'الوجهة')}</div>
+                <div class="route-sub">${esc(b.seat || b.provider || '')}</div>
+              </div>
+            </div>
+            <div class="boarding-foot">
+              <div class="row-center" style="flex-wrap:wrap;">
+                ${b.ref ? `<span class="badge badge-palm">مرجع: ${esc(b.ref)}</span>` : ''}
+                ${isCancelled ? `<span class="badge badge-danger">ملغي</span>` : ''}
+                ${linked ? `<span class="badge badge-saffron">مرتبط بـ ${esc(linked.title)}</span>` : ''}
+                ${b.notes ? `<span class="text-muted text-xs">${esc(b.notes)}</span>` : ''}
+              </div>
+              ${b.cost ? `<span class="fw-bold">${formatMoney(b.cost, b.currency)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStandardBookingRow(b, showEdit = true) {
+        const meta = BOOKING_TYPES[b.type] || BOOKING_TYPES.other;
+        const isCancelled = b.status === 'cancelled';
+        const link = safeUrl(b.url);
+        const hotelMapUrl = b.type === 'stay'
+          ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([b.title, b.address].filter(Boolean).join(' '))}`
+          : '';
+        return `
+          <div class="card card-pad ${isCancelled ? 'is-cancelled' : ''}" style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="ic-pill" style="background:${meta.bg};color:${meta.color};">${ico(meta.icon)}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-weight:700;font-size:15px;">${esc(b.title || meta.name)}</span>
+                ${b.ref ? `<span class="badge badge-neutral">مرجع: ${esc(b.ref)}</span>` : ''}
+                ${isCancelled ? `<span class="badge badge-danger">ملغي</span>` : ''}
+              </div>
+              <div class="text-sm text-muted" style="margin-top:3px;">
+                ${b.date ? formatGregShort(b.date) : ''}${b.endDate ? ` ← ${formatGregShort(b.endDate)}` : ''}
+                ${b.time ? ` • ${formatTime12(b.time)}` : ''}
+                ${b.provider ? ` • ${esc(b.provider)}` : ''}
+              </div>
+              ${b.address ? `<div class="text-xs text-faint" style="margin-top:2px;">📍 ${esc(b.address)}</div>` : ''}
+              ${b.notes ? `<div class="text-xs text-muted" style="margin-top:4px;">${esc(b.notes)}</div>` : ''}
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                ${link ? `<a class="btn-link" style="font-size:12.5px;" href="${link}" target="_blank" rel="noopener noreferrer">${ico('external', 'ico-sm')} ${b.type === 'stay' ? 'إدارة الحجز' : 'التذكرة / الرابط'}</a>` : ''}
+                ${hotelMapUrl ? `<a class="btn-link" style="font-size:12.5px;" href="${hotelMapUrl}" target="_blank" rel="noopener noreferrer">${ico('mapPin', 'ico-sm')} الفندق والاتصال</a>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              ${b.cost ? `<span style="font-weight:700;font-size:14px;">${formatMoney(b.cost, b.currency)}</span>` : ''}
+              <div style="display:flex;gap:4px;">
+                ${b.date ? `<button class="icon-btn" style="width:32px;height:32px;" data-ics-booking="${b.id}" title="للتقويم">${ico('calendar', 'ico-sm')}</button>` : ''}
+                ${showEdit ? `<button class="icon-btn" style="width:32px;height:32px;" data-edit-booking="${b.id}" title="تعديل">${ico('edit', 'ico-sm')}</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         8. MAIN VIEWS (TODAY, TRIPS, OUTINGS, PLACES, REMINDERS)
+         ===================================================================== */
+      function renderTodayView() {
+        const today = todayStr();
+        const settings = Store.data.settings;
+        const trips = [...Store.list('trips')].sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+        const activeTrip = trips.find(t => t.startDate <= today && t.endDate >= today)
+          || trips.find(t => t.startDate >= today)
+          || trips[0]
+          || null;
+
+        const upcomingBookings = Store.list('bookings')
+          .filter(b => b.status !== 'cancelled' && (!b.date || b.date >= today))
+          .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))
+          .slice(0, 4);
+
+        const upcomingOutings = Store.list('outings')
+          .filter(o => !o.date || o.date >= today)
+          .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))
+          .slice(0, 2);
+
+        const dueReminders = Store.list('reminders')
+          .filter(r => !r.done)
+          .sort((a, b) => `${a.dueDate}${a.dueTime}`.localeCompare(`${b.dueDate}${b.dueTime}`))
+          .slice(0, 3);
+
+        let heroHtml = '';
+        if (activeTrip) {
+          const diff = daysBetween(today, activeTrip.startDate);
+          const isOngoing = activeTrip.startDate <= today && activeTrip.endDate >= today;
+          const badgeTxt = isOngoing
+            ? `رحلتك جارية الآن • اليوم ${daysBetween(activeTrip.startDate, today) + 1}`
+            : (diff === 0 ? 'تنطلق رحلتك اليوم!' : (diff > 0 ? `باقي ${diff} ${diff === 1 ? 'يوم' : (diff <= 10 ? 'أيام' : 'يوم')}` : 'رحلة سابقة'));
+          const tripBookings = Store.list('bookings').filter(b => b.tripId === activeTrip.id && b.status !== 'cancelled');
+          const tripPacking = Store.list('packing').filter(p => p.tripId === activeTrip.id);
+          const packedDone = tripPacking.filter(p => p.packed).length;
+          const spent = Store.list('expenses').filter(e => e.tripId === activeTrip.id).reduce((s, e) => s + Number(e.amount || 0), 0);
+
+          heroHtml = `
+            <div class="hero-card" data-open-trip="${activeTrip.id}" style="cursor:pointer;">
+              <div class="hero-pill">${ico('compass', 'ico-sm')} ${esc(badgeTxt)}</div>
+              <h2 class="hero-title">${esc(activeTrip.title)}</h2>
+              <div class="hero-meta">
+                <span>📍 ${esc(activeTrip.origin || settings.city)} ← ${esc(activeTrip.destination)}</span>
+                <span>📅 ${formatGregShort(activeTrip.startDate)} – ${formatGregShort(activeTrip.endDate)}</span>
+              </div>
+              <div class="hero-grid">
+                <div class="hero-stat">
+                  <div class="hero-stat-num">${tripBookings.length}</div>
+                  <div class="hero-stat-lbl">حجز وتذكرة</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-num">${tripPacking.length ? `${packedDone}/${tripPacking.length}` : '0'}</div>
+                  <div class="hero-stat-lbl">الحقيبة</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-num">${spent.toLocaleString('ar-SA')}</div>
+                  <div class="hero-stat-lbl">المصروف (${esc(activeTrip.currency || 'SAR')})</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          heroHtml = `
+            <div class="hero-card">
+              <div class="hero-pill">${ico('compass', 'ico-sm')} جاهز لوجهتك القادمة</div>
+              <h2 class="hero-title">خطّط لرحلتك أو طلعتك القادمة</h2>
+              <div class="hero-meta"><span>اجمع تذاكر القطار والطيران والفنادق والكشتات في مكان واحد</span></div>
+              <button class="btn btn-saffron" id="hero-new-trip">${ico('plus', 'ico-sm')} إنشاء رحلة جديدة</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="row-between">
+            <div>
+              <div class="text-xs text-muted">${formatGreg(today)} • ${formatHijri(today)}</div>
+              <div class="fw-bold" style="font-size:16px;">حيّاك الله يا ${esc(settings.userName || 'مسافر')} في ${esc(settings.city || 'حائل')}</div>
+            </div>
+            <button class="btn btn-soft btn-sm" id="quick-import-email">${ico('mail', 'ico-sm')} من الإيميل</button>
+          </div>
+
+          ${heroHtml}
+
+          <div class="quick-strip">
+            <button class="quick-tile" id="qt-new-trip">
+              <div class="quick-ic" style="background:var(--palm-soft);color:var(--palm);">${ico('plane', 'ico-sm')}</div>
+              <span>رحلة جديدة</span>
+            </button>
+            <button class="quick-tile" id="qt-new-booking">
+              <div class="quick-ic" style="background:var(--saffron-soft);color:var(--saffron);">${ico('ticket', 'ico-sm')}</div>
+              <span>حجز / تذكرة</span>
+            </button>
+            <button class="quick-tile" id="qt-new-outing">
+              <div class="quick-ic" style="background:var(--madder-soft);color:var(--madder);">${ico('tent', 'ico-sm')}</div>
+              <span>طلعة / كشتة</span>
+            </button>
+            <button class="quick-tile" id="qt-new-reminder">
+              <div class="quick-ic" style="background:var(--surface-2);color:var(--ink);">${ico('bell', 'ico-sm')}</div>
+              <span>تذكير</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3 class="section-title">التذاكر والحجوزات القادمة</h3>
+              <button class="btn-link" data-nav-tab="trips">كل الرحلات ${ico('back', 'ico-sm')}</button>
+            </div>
+            ${upcomingBookings.length ? `
+              <div class="stack">
+                ${upcomingBookings.map(b => (b.type === 'flight' || b.type === 'train') ? renderBoardingCard(b) : renderStandardBookingRow(b)).join('')}
+              </div>
+            ` : `
+              <div class="empty-box">
+                <div class="empty-ic">${ico('ticket')}</div>
+                <div class="fw-bold">لا توجد حجوزات قادمة</div>
+                <div class="text-xs text-muted">أضف تذكرة قطار أو طيران أو استوردها من الإيميل</div>
+              </div>
+            `}
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3 class="section-title">طلعات الويكند والكشتات</h3>
+              <button class="btn-link" data-nav-tab="outings">الكل ${ico('back', 'ico-sm')}</button>
+            </div>
+            ${upcomingOutings.length ? `
+              <div class="stack">
+                ${upcomingOutings.map(o => renderOutingCard(o)).join('')}
+              </div>
+            ` : `
+              <div class="empty-box">
+                <div class="empty-ic">${ico('tent')}</div>
+                <div class="fw-bold">لا توجد طلعات مجدولة</div>
+                <button class="btn btn-soft btn-sm" id="empty-add-outing">خطّط لطلعة ويكند</button>
+              </div>
+            `}
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3 class="section-title">تذكيرات قريبة</h3>
+              <button class="btn-link" data-nav-tab="reminders">التذكيرات ${ico('back', 'ico-sm')}</button>
+            </div>
+            ${dueReminders.length ? `
+              <div class="card">
+                ${dueReminders.map(r => renderReminderRow(r)).join('')}
+              </div>
+            ` : `
+              <div class="card card-pad text-sm text-muted">لا توجد تذكيرات معلّقة حاليًا.</div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderTripsView() {
+        if (UI.selectedTripId) {
+          const trip = Store.get('trips', UI.selectedTripId);
+          if (trip) return renderTripDetailView(trip);
+          UI.selectedTripId = null;
+        }
+
+        const trips = [...Store.list('trips')].sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+        const generalBookings = Store.list('bookings').filter(b => !b.tripId);
+
+        return `
+          <div class="row-between">
+            <div>
+              <h2 class="section-title" style="font-size:20px;">رحلاتي</h2>
+              <div class="section-sub">إدارة الرحلات الداخلية والدولية وتذاكرها</div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="add-trip-btn">${ico('plus', 'ico-sm')} رحلة جديدة</button>
+          </div>
+
+          ${trips.length ? `
+            <div class="stack">
+              ${trips.map(t => {
+                const bCount = Store.list('bookings').filter(b => b.tripId === t.id && b.status !== 'cancelled').length;
+                const spent = Store.list('expenses').filter(e => e.tripId === t.id).reduce((s, e) => s + Number(e.amount || 0), 0);
+                const nights = Math.max(1, daysBetween(t.startDate, t.endDate));
+                return `
+                  <div class="card card-pad" data-open-trip="${t.id}" style="cursor:pointer;">
+                    <div class="row-between">
+                      <span class="badge ${t.tripType === 'international' ? 'badge-saffron' : 'badge-palm'}">
+                        ${t.tripType === 'international' ? '🌍 رحلة دولية' : '🇸🇦 رحلة داخلية'}
+                      </span>
+                      <span class="text-xs text-muted">${nights} ${nights === 1 ? 'يوم' : 'أيام'}</span>
+                    </div>
+                    <div style="font-family:var(--font-display);font-weight:800;font-size:17px;margin-top:6px;">${esc(t.title)}</div>
+                    <div class="text-sm text-muted" style="margin-top:2px;">
+                      📍 ${esc(t.origin || 'حائل')} ← ${esc(t.destination)} • 📅 ${formatGregShort(t.startDate)} – ${formatGregShort(t.endDate)}
+                    </div>
+                    <div class="row-between mt-12" style="padding-top:10px;border-top:1px solid var(--line);font-size:13px;">
+                      <span>🎫 <strong>${bCount}</strong> حجوزات</span>
+                      <span>💰 <strong>${formatMoney(spent, t.currency)}</strong>${t.budget ? ` / ${Number(t.budget).toLocaleString('ar-SA')}` : ''}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="empty-box">
+              <div class="empty-ic">${ico('plane')}</div>
+              <div class="fw-bold">لا توجد رحلات بعد</div>
+              <div class="text-xs text-muted">ابدأ بإضافة رحلتك القادمة بالقطار أو الطيران</div>
+              <button class="btn btn-primary btn-sm mt-8" id="empty-add-trip">إضافة رحلة</button>
+            </div>
+          `}
+
+          ${generalBookings.length ? `
+            <div class="mt-8">
+              <div class="section-head">
+                <h3 class="section-title">تذاكر وحجوزات عامة (غير مرتبطة برحلة)</h3>
+              </div>
+              <div class="stack">
+                ${generalBookings.map(b => renderStandardBookingRow(b)).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function renderTripDetailView(trip) {
+        const sub = UI.tripSubtab || 'overview';
+        const bookings = Store.list('bookings')
+          .filter(b => b.tripId === trip.id)
+          .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
+        const itinerary = Store.list('itinerary')
+          .filter(i => i.tripId === trip.id)
+          .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
+        const packing = Store.list('packing').filter(p => p.tripId === trip.id);
+        const docs = Store.list('documents').filter(d => d.tripId === trip.id || !d.tripId);
+        const expenses = Store.list('expenses').filter(e => e.tripId === trip.id);
+
+        const subtabs = [
+          { id: 'overview', label: 'نظرة عامة' },
+          { id: 'bookings', label: `الحجوزات (${bookings.length})` },
+          { id: 'itinerary', label: `الجدول (${itinerary.length})` },
+          { id: 'packing', label: `الحقيبة (${packing.filter(p => p.packed).length}/${packing.length})` },
+          { id: 'docs', label: `الوثائق (${docs.length})` },
+          { id: 'budget', label: 'المصاريف' }
+        ];
+
+        let contentHtml = '';
+
+        if (sub === 'overview') {
+          const totalSpent = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+          const budgetPct = trip.budget ? Math.min(100, Math.round((totalSpent / Number(trip.budget)) * 100)) : 0;
+
+          contentHtml = `
+            <div class="card card-pad">
+              <div class="row-between">
+                <div class="fw-bold">روابط سريعة لوجهتك (${esc(trip.destination)})</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+                <a class="btn btn-plain btn-sm" href="${buildGoogleFlightsUrl(trip.origin, trip.destination, trip.startDate)}" target="_blank" rel="noopener noreferrer">${ico('plane', 'ico-sm')} رحلات الطيران</a>
+                <a class="btn btn-plain btn-sm" href="${buildGoogleHotelsUrl(trip.destination, trip.startDate, trip.endDate)}" target="_blank" rel="noopener noreferrer">${ico('bed', 'ico-sm')} فنادق قوقل</a>
+                <a class="btn btn-plain btn-sm" href="${buildMapsDirUrl(trip.origin, trip.destination)}" target="_blank" rel="noopener noreferrer">${ico('mapPin', 'ico-sm')} المسار على الخريطة</a>
+                <a class="btn btn-plain btn-sm" href="${buildMapsSearchUrl(`أبرز معالم ومتاحف ${trip.destination}`)}" target="_blank" rel="noopener noreferrer">${ico('compass', 'ico-sm')} معالم ومتاحف</a>
+              </div>
+            </div>
+
+            ${trip.budget ? `
+              <div class="card card-pad">
+                <div class="row-between mb-8">
+                  <span class="fw-bold">ميزانية الرحلة</span>
+                  <span class="text-sm fw-bold">${formatMoney(totalSpent, trip.currency)} / ${formatMoney(trip.budget, trip.currency)}</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${budgetPct}%;background:${budgetPct > 90 ? 'var(--madder)' : 'var(--palm)'};"></div></div>
+              </div>
+            ` : ''}
+
+            <div class="card card-pad">
+              <div class="row-between">
+                <div>
+                  <div class="fw-bold">توليد دليل ذكي للوجهة والمواصلات</div>
+                  <div class="text-xs text-muted">يقترح لك مهام تحضير وأبرز المعالم عبر Gemini</div>
+                </div>
+                <button class="btn btn-soft btn-sm" id="ai-trip-guide">${ico('sparkle', 'ico-sm')} اقتراحات</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-head">
+                <h3 class="section-title">أهم الحجوزات</h3>
+                <button class="btn-link" data-trip-sub="bookings">إدارة الحجوزات</button>
+              </div>
+              ${bookings.length ? `
+                <div class="stack">
+                  ${bookings.slice(0, 3).map(b => (b.type === 'flight' || b.type === 'train') ? renderBoardingCard(b) : renderStandardBookingRow(b)).join('')}
+                </div>
+              ` : `<div class="card card-pad text-sm text-muted">لم تُضف حجوزات لهذه الرحلة بعد.</div>`}
+            </div>
+          `;
+        } else if (sub === 'bookings') {
+          contentHtml = `
+            <div class="row-between">
+              <span class="text-sm text-muted">تذاكر الطيران والقطار والفنادق والمتاحف</span>
+              <div class="row-center">
+                <button class="btn btn-soft btn-sm" id="trip-import-email">${ico('mail', 'ico-sm')} من الإيميل</button>
+                <button class="btn btn-primary btn-sm" id="trip-add-booking">${ico('plus', 'ico-sm')} إضافة حجز</button>
+              </div>
+            </div>
+            ${bookings.length ? `
+              <div class="stack">
+                ${bookings.map(b => (b.type === 'flight' || b.type === 'train') ? renderBoardingCard(b) : renderStandardBookingRow(b)).join('')}
+              </div>
+            ` : `
+              <div class="empty-box">
+                <div class="empty-ic">${ico('ticket')}</div>
+                <div class="fw-bold">لا توجد حجوزات في هذه الرحلة</div>
+                <div class="row-center mt-8">
+                  <button class="btn btn-soft btn-sm" id="trip-empty-email">استيراد من الإيميل</button>
+                  <button class="btn btn-primary btn-sm" id="trip-empty-booking">إضافة يدوية</button>
+                </div>
+              </div>
+            `}
+          `;
+        } else if (sub === 'itinerary') {
+          const days = enumerateDates(trip.startDate, trip.endDate);
+          contentHtml = `
+            <div class="row-between">
+              <span class="text-sm text-muted">الجدول اليومي والزيارات</span>
+              <div class="row-center">
+                <button class="btn btn-soft btn-sm" id="ai-trip-itin">${ico('sparkle', 'ico-sm')} اقتراح جدول</button>
+                <button class="btn btn-primary btn-sm" id="trip-add-itin">${ico('plus', 'ico-sm')} نشاط</button>
+              </div>
+            </div>
+            <div class="stack">
+              ${days.map((dayIso, idx) => {
+                const dayItems = itinerary.filter(i => i.date === dayIso);
+                const dayBookings = bookings.filter(b => b.date === dayIso && b.status !== 'cancelled');
+                return `
+                  <div class="card card-pad">
+                    <div class="row-between mb-8">
+                      <div>
+                        <span class="badge badge-palm">اليوم ${idx + 1}</span>
+                        <span class="fw-bold" style="margin-inline-start:6px;">${formatGreg(dayIso)}</span>
+                      </div>
+                      <button class="btn-link" data-add-itin-date="${dayIso}">+ أضف</button>
+                    </div>
+                    ${(!dayItems.length && !dayBookings.length) ? `<div class="text-xs text-faint">لا توجد أنشطة مجدولة لهذا اليوم</div>` : `
+                      <div class="stack-sm">
+                        ${dayBookings.map(b => `
+                          <div style="padding:8px 10px;border-radius:10px;background:var(--palm-soft);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                            <div class="text-sm"><strong>${b.time ? formatTime12(b.time) : ''}</strong> • ${esc(b.title || BOOKING_TYPES[b.type]?.name)}</div>
+                            <span class="badge badge-palm">حجز مؤكد</span>
+                          </div>
+                        `).join('')}
+                        ${dayItems.map(it => `
+                          <div style="padding:8px 10px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                            <div>
+                              <div class="text-sm fw-bold">${it.time ? `${formatTime12(it.time)} — ` : ''}${esc(it.title)}</div>
+                              ${it.notes ? `<div class="text-xs text-muted">${esc(it.notes)}</div>` : ''}
+                            </div>
+                            <div class="row-center">
+                              <button class="icon-btn" style="width:30px;height:30px;" data-ics-itin="${it.id}" title="للتقويم">${ico('calendar', 'ico-sm')}</button>
+                              <button class="icon-btn" style="width:30px;height:30px;" data-del-itin="${it.id}" title="حذف">${ico('trash', 'ico-sm')}</button>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (sub === 'packing') {
+          const packedCount = packing.filter(p => p.packed).length;
+          const pct = packing.length ? Math.round((packedCount / packing.length) * 100) : 0;
+          const groups = [...new Set(packing.map(p => p.group || 'عام'))];
+          contentHtml = `
+            <div class="card card-pad">
+              <div class="row-between mb-8">
+                <span class="fw-bold">جاهزية الحقيبة (${packedCount} من ${packing.length})</span>
+                <span class="badge badge-palm">${pct}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+              <div class="row-between mt-12">
+                <button class="btn btn-soft btn-sm" id="ai-trip-pack">${ico('sparkle', 'ico-sm')} اقتراح أغراض</button>
+                <button class="btn btn-primary btn-sm" id="trip-add-pack">${ico('plus', 'ico-sm')} إضافة غرض</button>
+              </div>
+            </div>
+            ${groups.length ? groups.map(g => `
+              <div class="card">
+                <div style="padding:10px 13px;border-bottom:1px solid var(--line);font-weight:800;font-size:13.5px;color:var(--palm);">${esc(g)}</div>
+                ${packing.filter(p => (p.group || 'عام') === g).map(p => `
+                  <div class="check-row ${p.packed ? 'is-done' : ''}">
+                    <button class="check-box ${p.packed ? 'checked' : ''}" data-toggle-pack="${p.id}">${ico('check', 'ico-sm')}</button>
+                    <div style="flex:1;min-width:0;" data-toggle-pack="${p.id}">
+                      <div class="check-title">${esc(p.label)} ${p.qty > 1 ? `<span class="text-xs text-muted">(×${p.qty})</span>` : ''}</div>
+                    </div>
+                    <button class="icon-btn" style="width:30px;height:30px;" data-del-pack="${p.id}">${ico('trash', 'ico-sm')}</button>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('') : `<div class="card card-pad text-sm text-muted">قائمة الحقيبة فارغة حاليًا.</div>`}
+          `;
+        } else if (sub === 'docs') {
+          contentHtml = `
+            <div class="row-between">
+              <span class="text-sm text-muted">الهوية، الجواز، التأشيرة، والتأمين</span>
+              <button class="btn btn-primary btn-sm" id="trip-add-doc">${ico('plus', 'ico-sm')} إضافة وثيقة</button>
+            </div>
+            ${docs.length ? `
+              <div class="stack">
+                ${docs.map(d => {
+                  const daysLeft = d.expiryDate ? daysBetween(todayStr(), d.expiryDate) : null;
+                  const warnExp = daysLeft !== null && daysLeft < 180;
+                  return `
+                    <div class="card card-pad row-between">
+                      <div>
+                        <div class="fw-bold">${esc(d.title)} <span class="badge badge-neutral">${esc(d.type)}</span></div>
+                        <div class="text-xs text-muted mt-8">
+                          ${d.docNumber ? `الرقم: ${esc(d.docNumber)} • ` : ''}
+                          ${d.expiryDate ? `ينتهي: ${formatGregShort(d.expiryDate)}` : ''}
+                        </div>
+                        ${warnExp ? `<div class="badge badge-danger mt-8">⚠️ تنبيه: الصلاحية أقل من 6 أشهر</div>` : ''}
+                        ${d.notes ? `<div class="text-xs text-muted mt-8">${esc(d.notes)}</div>` : ''}
+                      </div>
+                      <button class="icon-btn" style="width:32px;height:32px;" data-del-doc="${d.id}">${ico('trash', 'ico-sm')}</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `<div class="card card-pad text-sm text-muted">لا توجد وثائق مضافة بعد.</div>`}
+          `;
+        } else if (sub === 'budget') {
+          const totalSpent = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+          contentHtml = `
+            <div class="card card-pad row-between">
+              <div>
+                <div class="text-xs text-muted">إجمالي المصاريف المسجلة</div>
+                <div style="font-family:var(--font-display);font-weight:800;font-size:20px;">${formatMoney(totalSpent, trip.currency)}</div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="trip-add-exp">${ico('plus', 'ico-sm')} مصروف</button>
+            </div>
+            ${expenses.length ? `
+              <div class="stack">
+                ${expenses.map(e => `
+                  <div class="card card-pad row-between">
+                    <div>
+                      <div class="fw-bold">${esc(e.title)}</div>
+                      <div class="text-xs text-muted">${esc(EXPENSE_CATS[e.category] || 'أخرى')} • ${formatGregShort(e.date)}</div>
+                    </div>
+                    <div class="row-center">
+                      <span class="fw-bold">${formatMoney(e.amount, e.currency || trip.currency)}</span>
+                      <button class="icon-btn" style="width:30px;height:30px;" data-del-exp="${e.id}">${ico('trash', 'ico-sm')}</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="card card-pad text-sm text-muted">لا توجد مصاريف مسجلة لهذه الرحلة.</div>`}
+          `;
+        }
+
+        return `
+          <div class="row-between">
+            <button class="btn btn-plain btn-sm" id="back-to-trips">→ كل الرحلات</button>
+            <div class="row-center">
+              <button class="icon-btn" id="edit-current-trip" title="تعديل الرحلة">${ico('edit', 'ico-sm')}</button>
+              <button class="icon-btn" id="del-current-trip" title="حذف الرحلة" style="color:var(--madder);">${ico('trash', 'ico-sm')}</button>
+            </div>
+          </div>
+
+          <div class="hero-card" style="padding:15px 16px;">
+            <h2 class="hero-title" style="font-size:19px;">${esc(trip.title)}</h2>
+            <div class="hero-meta" style="margin-bottom:0;">
+              <span>📍 ${esc(trip.origin || 'حائل')} ← ${esc(trip.destination)}</span>
+              <span>📅 ${formatGregShort(trip.startDate)} – ${formatGregShort(trip.endDate)}</span>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            ${subtabs.map(st => `<button class="subtab ${sub === st.id ? 'active' : ''}" data-trip-sub="${st.id}">${st.label}</button>`).join('')}
+          </div>
+
+          ${contentHtml}
+        `;
+      }
+
+      function renderOutingCard(o) {
+        const meta = OUTING_TYPES[o.type] || OUTING_TYPES.kashta;
+        const list = o.checklist || [];
+        const done = list.filter(i => i.done).length;
+        return `
+          <div class="card card-pad">
+            <div class="row-between">
+              <div class="row-center">
+                <div class="ic-pill" style="background:${meta.bg};color:${meta.color};">${ico(meta.icon)}</div>
+                <div>
+                  <div class="fw-bold" style="font-size:15.5px;">${esc(o.title)}</div>
+                  <div class="text-xs text-muted">
+                    ${esc(meta.name)} • ${o.date ? formatGregShort(o.date) : ''} ${o.time ? `• ${formatTime12(o.time)}` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="row-center">
+                <button class="icon-btn" style="width:32px;height:32px;" data-ics-outing="${o.id}" title="أضف للتقويم">${ico('calendar', 'ico-sm')}</button>
+                <button class="icon-btn" style="width:32px;height:32px;" data-del-outing="${o.id}" title="حذف">${ico('trash', 'ico-sm')}</button>
+              </div>
+            </div>
+            ${o.locationName ? `
+              <div class="row-between mt-8" style="font-size:13px;">
+                <span class="text-muted">📍 ${esc(o.locationName)}</span>
+                <a class="btn-link" href="${buildMapsSearchUrl(o.locationName)}" target="_blank" rel="noopener noreferrer">الخريطة ${ico('external', 'ico-sm')}</a>
+              </div>
+            ` : ''}
+            ${o.notes ? `<div class="text-xs text-muted mt-8">${esc(o.notes)}</div>` : ''}
+            ${list.length ? `
+              <div class="mt-12" style="border-top:1px solid var(--line);padding-top:8px;">
+                <div class="text-xs text-muted mb-8">تجهيزات الطلعة (${done}/${list.length})</div>
+                ${list.map(item => `
+                  <div style="display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;" data-toggle-out-item="${o.id}:${item.id}">
+                    <div class="check-box ${item.done ? 'checked' : ''}" style="width:19px;height:19px;">${ico('check', 'ico-sm')}</div>
+                    <span class="text-sm" style="${item.done ? 'text-decoration:line-through;color:var(--faint);' : ''}">${esc(item.label)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderOutingsView() {
+        const filter = UI.outingFilter || 'all';
+        const outings = Store.list('outings')
+          .filter(o => filter === 'all' || o.type === filter)
+          .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
+
+        return `
+          <div class="row-between">
+            <div>
+              <h2 class="section-title" style="font-size:20px;">الطلعات والويكند</h2>
+              <div class="section-sub">كشتات البر، المتاحف، المطاعم، وطلعات حائل والويكند</div>
+            </div>
+            <div class="row-center">
+              <button class="btn btn-soft btn-sm" id="ai-outing-ideas">${ico('sparkle', 'ico-sm')} أفكار</button>
+              <button class="btn btn-primary btn-sm" id="add-outing-btn">${ico('plus', 'ico-sm')} طلعة</button>
+            </div>
+          </div>
+
+          <div class="chips">
+            <button class="chip ${filter === 'all' ? 'active' : ''}" data-out-filter="all">الكل</button>
+            ${Object.entries(OUTING_TYPES).map(([k, v]) => `
+              <button class="chip ${filter === k ? 'active' : ''}" data-out-filter="${k}">${esc(v.name)}</button>
+            `).join('')}
+          </div>
+
+          ${outings.length ? `
+            <div class="stack">
+              ${outings.map(o => renderOutingCard(o)).join('')}
+            </div>
+          ` : `
+            <div class="empty-box">
+              <div class="empty-ic">${ico('tent')}</div>
+              <div class="fw-bold">لا توجد طلعات في هذا التصنيف</div>
+              <button class="btn btn-primary btn-sm mt-8" id="empty-add-outing-2">إضافة طلعة جديدة</button>
+            </div>
+          `}
+        `;
+      }
+
+      function renderPlacesView() {
+        const filter = UI.placeFilter || 'all';
+        const places = Store.list('places').filter(p => {
+          if (filter === 'fav') return p.favorite;
+          if (filter !== 'all') return p.category === filter;
+          return true;
+        });
+
+        return `
+          <div class="row-between">
+            <div>
+              <h2 class="section-title" style="font-size:20px;">أماكني المفضلة</h2>
+              <div class="section-sub">محطات، متاحف، مواقع كشتة، ومطاعم بأوقات العمل</div>
+            </div>
+            <div class="row-center">
+              <button class="btn btn-soft btn-sm" id="ai-place-ideas">${ico('sparkle', 'ico-sm')} اقتراح</button>
+              <button class="btn btn-primary btn-sm" id="add-place-btn">${ico('plus', 'ico-sm')} مكان</button>
+            </div>
+          </div>
+
+          <div class="chips">
+            <button class="chip ${filter === 'all' ? 'active' : ''}" data-pl-filter="all">الكل</button>
+            <button class="chip ${filter === 'fav' ? 'active' : ''}" data-pl-filter="fav">⭐ المفضلة</button>
+            ${Object.entries(PLACE_CATS).map(([k, label]) => `
+              <button class="chip ${filter === k ? 'active' : ''}" data-pl-filter="${k}">${esc(label)}</button>
+            `).join('')}
+          </div>
+
+          <div class="stack">
+            ${places.map(p => {
+              const mapHref = safeUrl(p.mapUrl) || buildMapsSearchUrl(`${p.name} ${p.city || ''}`, p.coords);
+              return `
+                <div class="card card-pad">
+                  <div class="row-between">
+                    <div>
+                      <div class="fw-bold" style="font-size:15.5px;">${p.favorite ? '⭐ ' : ''}${esc(p.name)}</div>
+                      <div class="text-xs text-muted">${esc(PLACE_CATS[p.category] || 'مكان')} • ${esc(p.city || '')}</div>
+                    </div>
+                    <div class="row-center">
+                      <a class="btn btn-soft btn-sm" href="${mapHref}" target="_blank" rel="noopener noreferrer">${ico('mapPin', 'ico-sm')} خرائط</a>
+                      <button class="icon-btn" style="width:32px;height:32px;" data-del-place="${p.id}">${ico('trash', 'ico-sm')}</button>
+                    </div>
+                  </div>
+                  ${p.hours ? `<div class="text-xs text-muted mt-8">🕒 أوقات العمل: <strong>${esc(p.hours)}</strong></div>` : ''}
+                  ${p.entryFee ? `<div class="text-xs text-muted" style="margin-top:2px;">🎟️ الدخول: ${esc(p.entryFee)}</div>` : ''}
+                  ${p.notes ? `<div class="text-xs text-muted" style="margin-top:4px;">${esc(p.notes)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderReminderRow(r) {
+        return `
+          <div class="check-row ${r.done ? 'is-done' : ''}">
+            <button class="check-box ${r.done ? 'checked' : ''}" data-toggle-rem="${r.id}">${ico('check', 'ico-sm')}</button>
+            <div style="flex:1;min-width:0;">
+              <div class="check-title">${esc(r.title)}</div>
+              <div class="text-xs text-muted">
+                ${r.dueDate ? formatGregShort(r.dueDate) : ''} ${r.dueTime ? `• ${formatTime12(r.dueTime)}` : ''}
+                • تنبيه ${formatMinutesOffset(r.offsetMinutes || 30)}
+              </div>
+              ${r.notes ? `<div class="text-xs text-faint">${esc(r.notes)}</div>` : ''}
+            </div>
+            <div class="row-center">
+              <button class="icon-btn" style="width:30px;height:30px;" data-ics-rem="${r.id}" title="أضف لتقويم الآيفون">${ico('calendar', 'ico-sm')}</button>
+              <button class="icon-btn" style="width:30px;height:30px;" data-del-rem="${r.id}" title="حذف">${ico('trash', 'ico-sm')}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRemindersView() {
+        const filter = UI.reminderFilter || 'upcoming';
+        const all = Store.list('reminders').sort((a, b) => `${a.dueDate}${a.dueTime}`.localeCompare(`${b.dueDate}${b.dueTime}`));
+        const list = all.filter(r => filter === 'done' ? r.done : !r.done);
+
+        return `
+          <div class="row-between">
+            <div>
+              <h2 class="section-title" style="font-size:20px;">التذكيرات والتنبيهات</h2>
+              <div class="section-sub">مرتبطة بحجوزاتك مع إمكانية إضافتها لتقويم الجوال (.ics)</div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="add-rem-btn">${ico('plus', 'ico-sm')} تذكير</button>
+          </div>
+
+          <div class="chips">
+            <button class="chip ${filter === 'upcoming' ? 'active' : ''}" data-rem-filter="upcoming">القادمة (${all.filter(r => !r.done).length})</button>
+            <button class="chip ${filter === 'done' ? 'active' : ''}" data-rem-filter="done">المكتملة (${all.filter(r => r.done).length})</button>
+          </div>
+
+          ${list.length ? `
+            <div class="card">
+              ${list.map(r => renderReminderRow(r)).join('')}
+            </div>
+          ` : `
+            <div class="empty-box">
+              <div class="empty-ic">${ico('bell')}</div>
+              <div class="fw-bold">لا توجد تذكيرات هنا</div>
+            </div>
+          `}
+        `;
+      }
+
+      /* =====================================================================
+         9. MODALS & FORMS (TRIPS, BOOKINGS, OUTINGS, PLACES, SETTINGS)
+         ===================================================================== */
+      function openTripFormSheet(existing = null) {
+        const s = Store.data.settings;
+        const today = todayStr();
+        openSheet({
+          title: existing ? 'تعديل الرحلة' : 'إنشاء رحلة جديدة',
+          body: `
+            <div class="form-stack">
+              <div class="field">
+                <label>اسم الرحلة *</label>
+                <input class="input" id="tf-title" value="${esc(existing?.title || '')}" placeholder="مثال: رحلة الرياض بالقطار" />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>مدينة الانطلاق</label>
+                  <input class="input" id="tf-origin" value="${esc(existing?.origin || s.city || 'حائل')}" />
+                </div>
+                <div class="field">
+                  <label>الوجهة *</label>
+                  <input class="input" id="tf-dest" value="${esc(existing?.destination || '')}" placeholder="الرياض / دبي / لندن" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>تاريخ الذهاب</label>
+                  <input class="input" type="date" id="tf-start" value="${esc(existing?.startDate || addDaysStr(today, 7))}" />
+                </div>
+                <div class="field">
+                  <label>تاريخ العودة</label>
+                  <input class="input" type="date" id="tf-end" value="${esc(existing?.endDate || addDaysStr(today, 10))}" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>نوع الرحلة</label>
+                  <select class="select" id="tf-type">
+                    <option value="domestic" ${(existing?.tripType || 'domestic') === 'domestic' ? 'selected' : ''}>داخلية</option>
+                    <option value="international" ${existing?.tripType === 'international' ? 'selected' : ''}>دولية</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>وسيلة السفر الرئيسية</label>
+                  <select class="select" id="tf-mode">
+                    <option value="flight" ${(existing?.transportMode || 'flight') === 'flight' ? 'selected' : ''}>طيران</option>
+                    <option value="train" ${existing?.transportMode === 'train' ? 'selected' : ''}>قطار (سار)</option>
+                    <option value="car" ${existing?.transportMode === 'car' ? 'selected' : ''}>سيارة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>الميزانية التقديرية</label>
+                  <input class="input" type="number" id="tf-budget" value="${esc(existing?.budget || '')}" placeholder="3500" />
+                </div>
+                <div class="field">
+                  <label>العملة</label>
+                  <input class="input" id="tf-curr" value="${esc(existing?.currency || s.currency || 'SAR')}" />
+                </div>
+              </div>
+              <div class="field">
+                <label>ملاحظات</label>
+                <textarea class="textarea" id="tf-notes" style="min-height:64px;">${esc(existing?.notes || '')}</textarea>
+              </div>
+            </div>
+          `,
+          footer: `<button class="btn btn-primary btn-block" id="tf-save">${existing ? 'حفظ التعديلات' : 'إنشاء الرحلة'}</button>`,
+          onMount: (el, close) => {
+            el.querySelector('#tf-save').addEventListener('click', () => {
+              const title = el.querySelector('#tf-title').value.trim();
+              const destination = el.querySelector('#tf-dest').value.trim();
+              if (!title || !destination) {
+                showToast('أدخل اسم الرحلة والوجهة');
+                return;
+              }
+              const saved = Store.save('trips', {
+                id: existing?.id,
+                title,
+                origin: el.querySelector('#tf-origin').value.trim() || s.city || 'حائل',
+                destination,
+                startDate: el.querySelector('#tf-start').value || today,
+                endDate: el.querySelector('#tf-end').value || el.querySelector('#tf-start').value || today,
+                tripType: el.querySelector('#tf-type').value,
+                transportMode: el.querySelector('#tf-mode').value,
+                budget: Number(el.querySelector('#tf-budget').value) || 0,
+                currency: el.querySelector('#tf-curr').value.trim().toUpperCase() || 'SAR',
+                notes: el.querySelector('#tf-notes').value.trim()
+              });
+              close();
+              UI.tab = 'trips';
+              UI.selectedTripId = saved.id;
+              render();
+              showToast(existing ? 'تم تحديث الرحلة' : 'تمت إضافة الرحلة');
+            });
+          }
+        });
+      }
+
+      function openBookingFormSheet({ existing = null, defaultTripId = '' } = {}) {
+        const trips = Store.list('trips');
+        const tripId = existing?.tripId ?? defaultTripId;
+        const selectedTrip = tripId ? Store.get('trips', tripId) : null;
+        const otherBookings = Store.list('bookings').filter(b => b.id !== existing?.id && (!tripId || b.tripId === tripId));
+
+        openSheet({
+          title: existing ? 'تعديل الحجز' : 'إضافة حجز أو تذكرة',
+          body: `
+            <div class="form-stack">
+              <div class="form-grid">
+                <div class="field">
+                  <label>نوع الحجز</label>
+                  <select class="select" id="bf-type">
+                    ${Object.entries(BOOKING_TYPES).map(([k, v]) => `
+                      <option value="${k}" ${(existing?.type || 'flight') === k ? 'selected' : ''}>${esc(v.name)}</option>
+                    `).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>الرحلة</label>
+                  <select class="select" id="bf-trip">
+                    <option value="">تذكرة عامة</option>
+                    ${trips.map(t => `<option value="${t.id}" ${t.id === tripId ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>عنوان الحجز / الشركة *</label>
+                <input class="input" id="bf-title" value="${esc(existing?.title || '')}" placeholder="مثال: قطار سار / طيران ناس / فندق..." />
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>من (للطيران والقطار والتوصيل)</label>
+                  <input class="input" id="bf-from" value="${esc(existing?.from || selectedTrip?.origin || '')}" placeholder="حائل" />
+                </div>
+                <div class="field">
+                  <label>إلى</label>
+                  <input class="input" id="bf-to" value="${esc(existing?.to || selectedTrip?.destination || '')}" placeholder="الرياض" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>التاريخ / تسجيل الدخول</label>
+                  <input class="input" type="date" id="bf-date" value="${esc(existing?.date || selectedTrip?.startDate || todayStr())}" />
+                </div>
+                <div class="field">
+                  <label>الوقت</label>
+                  <input class="input" type="time" id="bf-time" value="${esc(existing?.time || '09:00')}" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>تاريخ المغادرة (للفنادق)</label>
+                  <input class="input" type="date" id="bf-end" value="${esc(existing?.endDate || '')}" />
+                </div>
+                <div class="field">
+                  <label>رقم الرحلة / القطار</label>
+                  <input class="input" id="bf-fno" value="${esc(existing?.flightNo || '')}" placeholder="XY-312 / SAR-402" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>مرجع الحجز (PNR)</label>
+                  <input class="input" id="bf-ref" value="${esc(existing?.ref || '')}" placeholder="ABC123" />
+                </div>
+                <div class="field">
+                  <label>المقعد / العربة</label>
+                  <input class="input" id="bf-seat" value="${esc(existing?.seat || '')}" placeholder="14A" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>التكلفة</label>
+                  <input class="input" type="number" id="bf-cost" value="${esc(existing?.cost || '')}" placeholder="0" />
+                </div>
+                <div class="field">
+                  <label>العملة</label>
+                  <input class="input" id="bf-curr" value="${esc(existing?.currency || selectedTrip?.currency || 'SAR')}" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>العنوان / الموقع</label>
+                <input class="input" id="bf-addr" value="${esc(existing?.address || '')}" placeholder="اسم الفندق أو المحطة" />
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>حالة الحجز</label>
+                  <select class="select" id="bf-status">
+                    <option value="confirmed" ${(existing?.status || 'confirmed') === 'confirmed' ? 'selected' : ''}>مؤكد</option>
+                    <option value="pending" ${existing?.status === 'pending' ? 'selected' : ''}>بانتظار التأكيد</option>
+                    <option value="cancelled" ${existing?.status === 'cancelled' ? 'selected' : ''}>ملغي</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ربط بموعد حجز آخر (تحديث تلقائي)</label>
+                  <select class="select" id="bf-linked">
+                    <option value="">بدون ربط</option>
+                    ${otherBookings.map(ob => `<option value="${ob.id}" ${existing?.linkedBookingId === ob.id ? 'selected' : ''}>${esc(ob.title || ob.from)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>رابط التذكرة أو إدارة الحجز</label>
+                <input class="input" type="url" id="bf-url" value="${esc(existing?.url || '')}" placeholder="https://..." />
+              </div>
+
+              <div class="field">
+                <label>ملاحظات</label>
+                <textarea class="textarea" id="bf-notes" style="min-height:60px;">${esc(existing?.notes || '')}</textarea>
+              </div>
+            </div>
+          `,
+          footer: `
+            ${existing ? `<button class="btn btn-danger" id="bf-del">${ico('trash', 'ico-sm')}</button>` : ''}
+            <button class="btn btn-primary btn-block" id="bf-save">${existing ? 'حفظ التعديلات' : 'حفظ الحجز'}</button>
+          `,
+          onMount: (el, close) => {
+            if (existing) {
+              el.querySelector('#bf-del').addEventListener('click', () => {
+                Store.remove('bookings', existing.id);
+                close();
+                showToast('تم حذف الحجز');
+              });
+            }
+            el.querySelector('#bf-save').addEventListener('click', () => {
+              const type = el.querySelector('#bf-type').value;
+              const title = el.querySelector('#bf-title').value.trim() || BOOKING_TYPES[type]?.name;
+              Store.save('bookings', {
+                id: existing?.id,
+                tripId: el.querySelector('#bf-trip').value,
+                type,
+                title,
+                from: el.querySelector('#bf-from').value.trim(),
+                to: el.querySelector('#bf-to').value.trim(),
+                date: el.querySelector('#bf-date').value,
+                time: el.querySelector('#bf-time').value,
+                endDate: el.querySelector('#bf-end').value,
+                flightNo: el.querySelector('#bf-fno').value.trim().toUpperCase(),
+                ref: el.querySelector('#bf-ref').value.trim().toUpperCase(),
+                seat: el.querySelector('#bf-seat').value.trim(),
+                cost: Number(el.querySelector('#bf-cost').value) || 0,
+                currency: el.querySelector('#bf-curr').value.trim().toUpperCase() || 'SAR',
+                address: el.querySelector('#bf-addr').value.trim(),
+                status: el.querySelector('#bf-status').value,
+                linkedBookingId: el.querySelector('#bf-linked').value,
+                url: safeUrl(el.querySelector('#bf-url').value),
+                notes: el.querySelector('#bf-notes').value.trim()
+              });
+              close();
+              showToast(existing ? 'تم تحديث الحجز ومزامنة المواعيد' : 'تمت إضافة الحجز');
+            });
+          }
+        });
+      }
+
+      function openOutingFormSheet() {
+        openSheet({
+          title: 'تخطيط طلعة أو كشتة',
+          body: `
+            <div class="form-stack">
+              <div class="field">
+                <label>اسم الطلعة *</label>
+                <input class="input" id="of-title" placeholder="مثال: كشتة النفود الكبير / قهوة في القشلة" />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>نوع الطلعة</label>
+                  <select class="select" id="of-type">
+                    ${Object.entries(OUTING_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>التاريخ</label>
+                  <input class="input" type="date" id="of-date" value="${addDaysStr(todayStr(), 2)}" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>الوقت</label>
+                  <input class="input" type="time" id="of-time" value="16:00" />
+                </div>
+                <div class="field">
+                  <label>الموقع</label>
+                  <input class="input" id="of-loc" placeholder="حائل — النفود / جبل أجا" />
+                </div>
+              </div>
+              <div class="field">
+                <label>قائمة الأغراض والعزبة (سطر لكل غرض)</label>
+                <textarea class="textarea" id="of-items" placeholder="عزبة القهوة والشاي&#10;حطب وفحم&#10;فرشة وكراسي"></textarea>
+              </div>
+              <div class="field">
+                <label>ملاحظات</label>
+                <input class="input" id="of-notes" />
+              </div>
+            </div>
+          `,
+          footer: `<button class="btn btn-primary btn-block" id="of-save">حفظ الطلعة</button>`,
+          onMount: (el, close) => {
+            el.querySelector('#of-save').addEventListener('click', () => {
+              const title = el.querySelector('#of-title').value.trim();
+              if (!title) {
+                showToast('اكتب اسم الطلعة');
+                return;
+              }
+              const itemsRaw = el.querySelector('#of-items').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+              Store.save('outings', {
+                title,
+                type: el.querySelector('#of-type').value,
+                date: el.querySelector('#of-date').value,
+                time: el.querySelector('#of-time').value,
+                locationName: el.querySelector('#of-loc').value.trim(),
+                notes: el.querySelector('#of-notes').value.trim(),
+                checklist: itemsRaw.map(label => ({ id: uid('oc'), label, done: false }))
+              });
+              close();
+              showToast('تمت إضافة الطلعة');
+            });
+          }
+        });
+      }
+
+      function openPlaceFormSheet() {
+        openSheet({
+          title: 'إضافة مكان مفضل',
+          body: `
+            <div class="form-stack">
+              <div class="field">
+                <label>اسم المكان *</label>
+                <input class="input" id="pf-name" placeholder="مثال: متحف حائل / مطعم / موقع كشتة" />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>التصنيف</label>
+                  <select class="select" id="pf-cat">
+                    ${Object.entries(PLACE_CATS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>المدينة</label>
+                  <input class="input" id="pf-city" value="${esc(Store.data.settings.city || 'حائل')}" />
+                </div>
+              </div>
+              <div class="field">
+                <label>أوقات العمل / الزيارة</label>
+                <input class="input" id="pf-hours" placeholder="4:00 م – 11:00 م" />
+              </div>
+              <div class="field">
+                <label>رابط خرائط قوقل (اختياري)</label>
+                <input class="input" type="url" id="pf-url" placeholder="https://maps.google.com/..." />
+              </div>
+              <div class="field">
+                <label>ملاحظات</label>
+                <input class="input" id="pf-notes" />
+              </div>
+            </div>
+          `,
+          footer: `<button class="btn btn-primary btn-block" id="pf-save">حفظ المكان</button>`,
+          onMount: (el, close) => {
+            el.querySelector('#pf-save').addEventListener('click', () => {
+              const name = el.querySelector('#pf-name').value.trim();
+              if (!name) {
+                showToast('أدخل اسم المكان');
+                return;
+              }
+              Store.save('places', {
+                name,
+                category: el.querySelector('#pf-cat').value,
+                city: el.querySelector('#pf-city').value.trim(),
+                hours: el.querySelector('#pf-hours').value.trim(),
+                mapUrl: safeUrl(el.querySelector('#pf-url').value),
+                notes: el.querySelector('#pf-notes').value.trim(),
+                favorite: true
+              });
+              close();
+              showToast('تم حفظ المكان');
+            });
+          }
+        });
+      }
+
+      function openReminderFormSheet() {
+        openSheet({
+          title: 'إضافة تذكير',
+          body: `
+            <div class="form-stack">
+              <div class="field">
+                <label>عنوان التذكير *</label>
+                <input class="input" id="rf-title" placeholder="مثال: التأكد من أوقات المتحف / التوجه للمحطة" />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>التاريخ</label>
+                  <input class="input" type="date" id="rf-date" value="${todayStr()}" />
+                </div>
+                <div class="field">
+                  <label>الوقت</label>
+                  <input class="input" type="time" id="rf-time" value="10:00" />
+                </div>
+              </div>
+              <div class="field">
+                <label>متى أنبّهك قبل الموعد؟</label>
+                <select class="select" id="rf-offset">
+                  ${REMINDER_OFFSETS.map(o => `<option value="${o.min}" ${o.min === 60 ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>ملاحظات</label>
+                <input class="input" id="rf-notes" />
+              </div>
+            </div>
+          `,
+          footer: `<button class="btn btn-primary btn-block" id="rf-save">حفظ التذكير</button>`,
+          onMount: (el, close) => {
+            el.querySelector('#rf-save').addEventListener('click', () => {
+              const title = el.querySelector('#rf-title').value.trim();
+              if (!title) {
+                showToast('اكتب عنوان التذكير');
+                return;
+              }
+              Store.save('reminders', {
+                title,
+                dueDate: el.querySelector('#rf-date').value,
+                dueTime: el.querySelector('#rf-time').value,
+                offsetMinutes: Number(el.querySelector('#rf-offset').value),
+                done: false,
+                notes: el.querySelector('#rf-notes').value.trim()
+              });
+              close();
+              showToast('تمت إضافة التذكير');
+            });
+          }
+        });
+      }
+
+      function openGeminiSettingsSheet() {
+        const s = Store.data.settings;
+        openSheet({
+          title: 'إعدادات الذكاء الاصطناعي (Gemini)',
+          body: `
+            <div class="form-stack">
+              <div class="callout palm">
+                ${ico('shield')}
+                <div>يُحفظ مفتاحك محليًا في متصفح جهازك فقط ويُستخدم عند طلب الاقتراحات أو تحليل الإيميلات. يمكنك الحصول على مفتاح مجاني من <strong>aistudio.google.com</strong>.</div>
+              </div>
+              <div class="field">
+                <label>مفتاح Gemini API Key</label>
+                <input class="input" type="password" id="gs-key" value="${esc(s.geminiKey || '')}" placeholder="AIza..." />
+              </div>
+              <div class="field">
+                <label>النموذج</label>
+                <select class="select" id="gs-model">
+                  <option value="gemini-2.5-flash" ${(s.geminiModel || 'gemini-2.5-flash') === 'gemini-2.5-flash' ? 'selected' : ''}>Gemini 2.5 Flash (سريع وموصى به)</option>
+                  <option value="gemini-2.5-pro" ${s.geminiModel === 'gemini-2.5-pro' ? 'selected' : ''}>Gemini 2.5 Pro (تحليل أعمق)</option>
+                </select>
+              </div>
+            </div>
+          `,
+          footer: `
+            ${s.geminiKey ? `<button class="btn btn-danger" id="gs-clear">حذف المفتاح</button>` : ''}
+            <button class="btn btn-primary btn-block" id="gs-save">حفظ الإعدادات</button>
+          `,
+          onMount: (el, close) => {
+            if (s.geminiKey) {
+              el.querySelector('#gs-clear').addEventListener('click', () => {
+                Store.updateSettings({ geminiKey: '' });
+                close();
+                showToast('تم حذف المفتاح');
+              });
+            }
+            el.querySelector('#gs-save').addEventListener('click', () => {
+              Store.updateSettings({
+                geminiKey: el.querySelector('#gs-key').value.trim(),
+                geminiModel: el.querySelector('#gs-model').value
+              });
+              close();
+              showToast('تم حفظ إعدادات Gemini');
+            });
+          }
+        });
+      }
+
+      function openMoreSheet() {
+        const s = Store.data.settings;
+        openSheet({
+          title: 'الإعدادات والنسخ الاحتياطي',
+          body: `
+            <div class="form-stack">
+              <div class="card card-pad form-stack">
+                <div class="fw-bold">الملف الشخصي والمظهر</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label>الاسم</label>
+                    <input class="input" id="ms-name" value="${esc(s.userName || '')}" />
+                  </div>
+                  <div class="field">
+                    <label>المدينة الأساسية</label>
+                    <input class="input" id="ms-city" value="${esc(s.city || 'حائل')}" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>المظهر</label>
+                  <select class="select" id="ms-theme">
+                    <option value="auto" ${s.theme === 'auto' ? 'selected' : ''}>تلقائي حسب الجهاز</option>
+                    <option value="light" ${s.theme === 'light' ? 'selected' : ''}>نهاري</option>
+                    <option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>ليلي</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary btn-sm" id="ms-save-profile">حفظ الملف الشخصي</button>
+              </div>
+
+              <div class="card card-pad row-between">
+                <div>
+                  <div class="fw-bold">إعدادات Gemini AI</div>
+                  <div class="text-xs text-muted">${s.geminiKey ? '✅ المفتاح مفعّل' : 'غير مفعّل (التطبيق يعمل بدونه)'}</div>
+                </div>
+                <button class="btn btn-soft btn-sm" id="ms-open-ai">إعداد</button>
+              </div>
+
+              <div class="card card-pad form-stack">
+                <div class="fw-bold">النسخ الاحتياطي ونقل البيانات</div>
+                <div class="text-xs text-muted">صدّر جميع رحلاتك وحجوزاتك كملف JSON أو استعدها في أي وقت.</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button class="btn btn-plain btn-sm" id="ms-export">${ico('download', 'ico-sm')} تصدير نسخة</button>
+                  <label class="btn btn-plain btn-sm" style="cursor:pointer;">
+                    ${ico('upload', 'ico-sm')} استيراد نسخة
+                    <input type="file" id="ms-import" accept=".json,application/json" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+          `,
+          onMount: (el, close) => {
+            el.querySelector('#ms-save-profile').addEventListener('click', () => {
+              Store.updateSettings({
+                userName: el.querySelector('#ms-name').value.trim() || 'مسافر',
+                city: el.querySelector('#ms-city').value.trim() || 'حائل',
+                theme: el.querySelector('#ms-theme').value
+              });
+              showToast('تم حفظ الإعدادات');
+            });
+
+            el.querySelector('#ms-open-ai').addEventListener('click', () => {
+              close();
+              openGeminiSettingsSheet();
+            });
+
+            el.querySelector('#ms-export').addEventListener('click', () => {
+              const copy = JSON.parse(JSON.stringify(Store.data));
+              if (copy.settings) copy.settings.geminiKey = '';
+              const blob = new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `rahhal-backup-${todayStr()}.json`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              showToast('تم تصدير النسخة الاحتياطية');
+            });
+
+            el.querySelector('#ms-import').addEventListener('change', (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                try {
+                  const parsed = JSON.parse(String(reader.result || '{}'));
+                  if (!Array.isArray(parsed.trips)) throw new Error('INVALID');
+                  const keepKey = Store.data.settings.geminiKey;
+                  Store.data = {
+                    ...createSeedData(),
+                    ...parsed,
+                    settings: { ...Store.data.settings, ...(parsed.settings || {}), geminiKey: keepKey }
+                  };
+                  Store.notify();
+                  close();
+                  showToast('تمت استعادة البيانات بنجاح');
+                } catch {
+                  showToast('ملف النسخة الاحتياطية غير صالح');
+                }
+              };
+              reader.readAsText(file);
+            });
+          }
+        });
+      }
+
+      function openSearchSheet() {
+        openSheet({
+          title: 'بحث سريع في رحّال',
+          body: `
+            <input class="input mb-12" id="srch-inp" placeholder="ابحث برقم الحجز، المدينة، الفندق، القطار..." autofocus />
+            <div id="srch-res" class="stack"></div>
+          `,
+          onMount: (el, close) => {
+            const inp = el.querySelector('#srch-inp');
+            const resBox = el.querySelector('#srch-res');
+            const run = () => {
+              const q = inp.value.trim().toLowerCase();
+              if (!q) {
+                resBox.innerHTML = '<div class="text-xs text-muted">اكتب كلمة للبحث في الرحلات، التذاكر، الطلعات، والأماكن.</div>';
+                return;
+              }
+              const hits = [];
+              Store.list('trips').forEach(t => {
+                if (`${t.title} ${t.destination} ${t.origin}`.toLowerCase().includes(q)) {
+                  hits.push({ kind: 'رحلة', title: t.title, sub: `${t.origin} ← ${t.destination}`, action: () => { close(); UI.tab = 'trips'; UI.selectedTripId = t.id; render(); } });
+                }
+              });
+              Store.list('bookings').forEach(b => {
+                if (`${b.title} ${b.ref} ${b.flightNo} ${b.from} ${b.to} ${b.address}`.toLowerCase().includes(q)) {
+                  hits.push({ kind: BOOKING_TYPES[b.type]?.name || 'حجز', title: b.title, sub: `${b.ref ? `مرجع ${b.ref} • ` : ''}${b.date || ''}`, action: () => { close(); openBookingFormSheet({ existing: b }); } });
+                }
+              });
+              Store.list('places').forEach(p => {
+                if (`${p.name} ${p.city} ${p.notes}`.toLowerCase().includes(q)) {
+                  hits.push({ kind: 'مكان', title: p.name, sub: p.city, action: () => { close(); UI.tab = 'places'; render(); } });
+                }
+              });
+              resBox.innerHTML = hits.length ? hits.slice(0, 15).map((h, i) => `
+                <div class="card card-pad" data-hit="${i}" style="cursor:pointer;">
+                  <div class="row-between">
+                    <span class="fw-bold">${esc(h.title)}</span>
+                    <span class="badge badge-palm">${esc(h.kind)}</span>
+                  </div>
+                  <div class="text-xs text-muted">${esc(h.sub)}</div>
+                </div>
+              `).join('') : '<div class="text-sm text-muted">لا توجد نتائج مطابقة.</div>';
+
+              resBox.querySelectorAll('[data-hit]').forEach(card => {
+                card.addEventListener('click', () => hits[Number(card.dataset.hit)].action());
+              });
+            };
+            inp.addEventListener('input', run);
+            run();
+          }
+        });
+      }
+
+      /* =====================================================================
+         10. MAIN RENDER & EVENT BINDING
+         ===================================================================== */
+      function render() {
+        const app = document.getElementById('app');
+        if (!app) return;
+
+        const pendingRemCount = Store.list('reminders').filter(r => !r.done).length;
+
+        let viewHtml = '';
+        if (UI.tab === 'today') viewHtml = renderTodayView();
+        else if (UI.tab === 'trips') viewHtml = renderTripsView();
+        else if (UI.tab === 'outings') viewHtml = renderOutingsView();
+        else if (UI.tab === 'places') viewHtml = renderPlacesView();
+        else if (UI.tab === 'reminders') viewHtml = renderRemindersView();
+
+        app.innerHTML = `
+          <div class="app-shell">
+            <header class="topbar">
+              <div class="brand">
+                <div class="brand-mark">${ico('compass')}</div>
+                <div>
+                  <div class="brand-title">رحّال</div>
+                  <div class="brand-sub">مخطط السفر والطلعات</div>
+                </div>
+              </div>
+              <div class="topbar-actions">
+                <button class="icon-btn" id="top-search" title="بحث">${ico('compass', 'ico-sm')}</button>
+                <button class="icon-btn" id="top-mail" title="استيراد من الإيميل">${ico('mail', 'ico-sm')}</button>
+                <button class="icon-btn" id="top-more" title="الإعدادات">${ico('more', 'ico-sm')}</button>
+              </div>
+            </header>
+
+            <main class="main-view">${viewHtml}</main>
+
+            <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+              <div class="bottom-nav-inner">
+                <button class="nav-btn ${UI.tab === 'today' ? 'active' : ''}" data-nav-tab="today">
+                  <div class="nav-ic">${ico('home', 'ico-sm')}</div>
+                  <span>اليوم</span>
+                </button>
+                <button class="nav-btn ${UI.tab === 'trips' ? 'active' : ''}" data-nav-tab="trips">
+                  <div class="nav-ic">${ico('plane', 'ico-sm')}</div>
+                  <span>رحلاتي</span>
+                </button>
+                <button class="nav-btn ${UI.tab === 'outings' ? 'active' : ''}" data-nav-tab="outings">
+                  <div class="nav-ic">${ico('tent', 'ico-sm')}</div>
+                  <span>الطلعات</span>
+                </button>
+                <button class="nav-btn ${UI.tab === 'places' ? 'active' : ''}" data-nav-tab="places">
+                  <div class="nav-ic">${ico('mapPin', 'ico-sm')}</div>
+                  <span>الأماكن</span>
+                </button>
+                <button class="nav-btn ${UI.tab === 'reminders' ? 'active' : ''}" data-nav-tab="reminders">
+                  ${pendingRemCount ? '<span class="nav-dot"></span>' : ''}
+                  <div class="nav-ic">${ico('bell', 'ico-sm')}</div>
+                  <span>التذكيرات</span>
+                </button>
+              </div>
+            </nav>
+          </div>
+        `;
+
+        bindEvents(app);
+      }
+
+      function bindEvents(app) {
+        app.querySelector('#top-search')?.addEventListener('click', openSearchSheet);
+        app.querySelector('#top-mail')?.addEventListener('click', () => openEmailImportSheet(UI.selectedTripId || ''));
+        app.querySelector('#top-more')?.addEventListener('click', openMoreSheet);
+
+        app.querySelectorAll('[data-nav-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            UI.tab = btn.dataset.navTab;
+            if (UI.tab !== 'trips') UI.selectedTripId = null;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        app.querySelector('#quick-import-email')?.addEventListener('click', () => openEmailImportSheet());
+        app.querySelector('#hero-new-trip')?.addEventListener('click', () => openTripFormSheet());
+        app.querySelector('#qt-new-trip')?.addEventListener('click', () => openTripFormSheet());
+        app.querySelector('#qt-new-booking')?.addEventListener('click', () => openBookingFormSheet());
+        app.querySelector('#qt-new-outing')?.addEventListener('click', () => openOutingFormSheet());
+        app.querySelector('#qt-new-reminder')?.addEventListener('click', () => openReminderFormSheet());
+        app.querySelector('#empty-add-outing')?.addEventListener('click', () => openOutingFormSheet());
+
+        app.querySelectorAll('[data-open-trip]').forEach(el => {
+          el.addEventListener('click', () => {
+            UI.tab = 'trips';
+            UI.selectedTripId = el.dataset.openTrip;
+            UI.tripSubtab = 'overview';
+            render();
+            window.scrollTo({ top: 0 });
+          });
+        });
+
+        app.querySelector('#add-trip-btn')?.addEventListener('click', () => openTripFormSheet());
+        app.querySelector('#empty-add-trip')?.addEventListener('click', () => openTripFormSheet());
+
+        app.querySelector('#back-to-trips')?.addEventListener('click', () => {
+          UI.selectedTripId = null;
+          render();
+        });
+
+        app.querySelector('#edit-current-trip')?.addEventListener('click', () => {
+          const trip = Store.get('trips', UI.selectedTripId);
+          if (trip) openTripFormSheet(trip);
+        });
+
+        app.querySelector('#del-current-trip')?.addEventListener('click', () => {
+          const id = UI.selectedTripId;
+          if (!id) return;
+          Store.remove('trips', id);
+          UI.selectedTripId = null;
+          render();
+          showToast('تم حذف الرحلة');
+        });
+
+        app.querySelectorAll('[data-trip-sub]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            UI.tripSubtab = btn.dataset.tripSub;
+            render();
+          });
+        });
+
+        app.querySelector('#trip-import-email')?.addEventListener('click', () => openEmailImportSheet(UI.selectedTripId));
+        app.querySelector('#trip-empty-email')?.addEventListener('click', () => openEmailImportSheet(UI.selectedTripId));
+        app.querySelector('#trip-add-booking')?.addEventListener('click', () => openBookingFormSheet({ defaultTripId: UI.selectedTripId }));
+        app.querySelector('#trip-empty-booking')?.addEventListener('click', () => openBookingFormSheet({ defaultTripId: UI.selectedTripId }));
+
+        app.querySelectorAll('[data-edit-booking]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const b = Store.get('bookings', btn.dataset.editBooking);
+            if (b) openBookingFormSheet({ existing: b });
+          });
+        });
+
+        app.querySelectorAll('[data-ics-booking]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const b = Store.get('bookings', btn.dataset.icsBooking);
+            if (!b) return;
+            downloadICS({
+              title: b.title || BOOKING_TYPES[b.type]?.name,
+              date: b.date,
+              time: b.time || '09:00',
+              location: b.address || b.to || b.from,
+              description: [b.ref ? `مرجع: ${b.ref}` : '', b.notes].filter(Boolean).join(' - '),
+              reminderMin: (b.type === 'flight' || b.type === 'train') ? 120 : 60
+            });
+          });
+        });
+
+        const addItinHandler = (presetDate = '') => {
+          const trip = Store.get('trips', UI.selectedTripId);
+          if (!trip) return;
+          openSheet({
+            title: 'إضافة نشاط في الجدول',
+            body: `
+              <div class="form-stack">
+                <div class="field"><label>النشاط *</label><input class="input" id="itf-title" placeholder="مثال: زيارة المتحف الوطني" /></div>
+                <div class="form-grid">
+                  <div class="field"><label>التاريخ</label><input class="input" type="date" id="itf-date" value="${presetDate || trip.startDate}" /></div>
+                  <div class="field"><label>الوقت</label><input class="input" type="time" id="itf-time" value="16:00" /></div>
+                </div>
+                <div class="field"><label>ملاحظات</label><input class="input" id="itf-notes" /></div>
+              </div>
+            `,
+            footer: `<button class="btn btn-primary btn-block" id="itf-save">إضافة للجدول</button>`,
+            onMount: (el, close) => {
+              el.querySelector('#itf-save').addEventListener('click', () => {
+                const title = el.querySelector('#itf-title').value.trim();
+                if (!title) return;
+                Store.save('itinerary', {
+                  tripId: trip.id,
+                  date: el.querySelector('#itf-date').value,
+                  time: el.querySelector('#itf-time').value,
+                  title,
+                  notes: el.querySelector('#itf-notes').value.trim()
+                });
+                close();
+                showToast('تمت الإضافة للجدول');
+              });
+            }
+          });
+        };
+
+        app.querySelector('#trip-add-itin')?.addEventListener('click', () => addItinHandler());
+        app.querySelectorAll('[data-add-itin-date]').forEach(b => b.addEventListener('click', () => addItinHandler(b.dataset.addItinDate)));
+        app.querySelectorAll('[data-del-itin]').forEach(b => b.addEventListener('click', () => Store.remove('itinerary', b.dataset.delItin)));
+        app.querySelectorAll('[data-ics-itin]').forEach(b => {
+          b.addEventListener('click', () => {
+            const it = Store.get('itinerary', b.dataset.icsItin);
+            if (it) downloadICS({ title: it.title, date: it.date, time: it.time || '10:00', description: it.notes, reminderMin: 45 });
+          });
+        });
+
+        app.querySelector('#trip-add-pack')?.addEventListener('click', () => {
+          openSheet({
+            title: 'إضافة غرض للحقيبة',
+            body: `
+              <div class="form-stack">
+                <div class="field"><label>الغرض *</label><input class="input" id="pkf-lbl" placeholder="مثال: نظارة شمسية" /></div>
+                <div class="form-grid">
+                  <div class="field"><label>التصنيف</label><input class="input" id="pkf-grp" value="الملابس" /></div>
+                  <div class="field"><label>الكمية</label><input class="input" type="number" id="pkf-qty" value="1" /></div>
+                </div>
+              </div>
+            `,
+            footer: `<button class="btn btn-primary btn-block" id="pkf-save">إضافة</button>`,
+            onMount: (el, close) => {
+              el.querySelector('#pkf-save').addEventListener('click', () => {
+                const label = el.querySelector('#pkf-lbl').value.trim();
+                if (!label) return;
+                Store.save('packing', {
+                  tripId: UI.selectedTripId,
+                  label,
+                  group: el.querySelector('#pkf-grp').value.trim() || 'عام',
+                  qty: Number(el.querySelector('#pkf-qty').value) || 1,
+                  packed: false
+                });
+                close();
+              });
+            }
+          });
+        });
+
+        app.querySelectorAll('[data-toggle-pack]').forEach(el => {
+          el.addEventListener('click', () => {
+            const p = Store.get('packing', el.dataset.togglePack);
+            if (p) Store.save('packing', { ...p, packed: !p.packed });
+          });
+        });
+        app.querySelectorAll('[data-del-pack]').forEach(el => el.addEventListener('click', () => Store.remove('packing', el.dataset.delPack)));
+
+        app.querySelector('#trip-add-doc')?.addEventListener('click', () => {
+          openSheet({
+            title: 'إضافة وثيقة سفر',
+            body: `
+              <div class="form-stack">
+                <div class="field"><label>اسم الوثيقة *</label><input class="input" id="dcf-title" placeholder="جواز السفر / تأشيرة / تأمين" /></div>
+                <div class="form-grid">
+                  <div class="field"><label>النوع</label><input class="input" id="dcf-type" value="جواز سفر" /></div>
+                  <div class="field"><label>تاريخ الانتهاء</label><input class="input" type="date" id="dcf-exp" /></div>
+                </div>
+                <div class="field"><label>ملاحظات</label><input class="input" id="dcf-notes" /></div>
+              </div>
+            `,
+            footer: `<button class="btn btn-primary btn-block" id="dcf-save">حفظ الوثيقة</button>`,
+            onMount: (el, close) => {
+              el.querySelector('#dcf-save').addEventListener('click', () => {
+                const title = el.querySelector('#dcf-title').value.trim();
+                if (!title) return;
+                Store.save('documents', {
+                  tripId: UI.selectedTripId,
+                  title,
+                  type: el.querySelector('#dcf-type').value.trim(),
+                  expiryDate: el.querySelector('#dcf-exp').value,
+                  notes: el.querySelector('#dcf-notes').value.trim()
+                });
+                close();
+              });
+            }
+          });
+        });
+        app.querySelectorAll('[data-del-doc]').forEach(el => el.addEventListener('click', () => Store.remove('documents', el.dataset.delDoc)));
+
+        app.querySelector('#trip-add-exp')?.addEventListener('click', () => {
+          const trip = Store.get('trips', UI.selectedTripId);
+          openSheet({
+            title: 'تسجيل مصروف',
+            body: `
+              <div class="form-stack">
+                <div class="field"><label>البيان *</label><input class="input" id="exf-title" placeholder="مثال: غداء / تذكرة مترو" /></div>
+                <div class="form-grid">
+                  <div class="field"><label>المبلغ *</label><input class="input" type="number" id="exf-amt" placeholder="50" /></div>
+                  <div class="field">
+                    <label>الفئة</label>
+                    <select class="select" id="exf-cat">
+                      ${Object.entries(EXPENSE_CATS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            `,
+            footer: `<button class="btn btn-primary btn-block" id="exf-save">إضافة المصروف</button>`,
+            onMount: (el, close) => {
+              el.querySelector('#exf-save').addEventListener('click', () => {
+                const title = el.querySelector('#exf-title').value.trim();
+                const amount = Number(el.querySelector('#exf-amt').value);
+                if (!title || !amount) return;
+                Store.save('expenses', {
+                  tripId: UI.selectedTripId,
+                  title,
+                  amount,
+                  category: el.querySelector('#exf-cat').value,
+                  currency: trip?.currency || 'SAR',
+                  date: todayStr()
+                });
+                close();
+              });
+            }
+          });
+        });
+        app.querySelectorAll('[data-del-exp]').forEach(el => el.addEventListener('click', () => Store.remove('expenses', el.dataset.delExp)));
+
+        app.querySelector('#ai-trip-guide')?.addEventListener('click', () => {
+          const trip = Store.get('trips', UI.selectedTripId);
+          if (!trip) return;
+          runAiHelper({
+            title: `مقترحات تحضير لرحلة ${trip.destination}`,
+            prompt: `أعطني 6 مهام تحضير عملية ومهمة لمسافر سعودي من ${trip.origin || 'حائل'} إلى ${trip.destination} لمدة ${Math.max(1, daysBetween(trip.startDate, trip.endDate))} أيام (بواسطة ${trip.transportMode}). أعد مصفوفة JSON فقط: [{"title":"...","note":"..."}]`,
+            mapToItems: (arr) => (arr || []).map(x => ({ label: x.title, sub: x.note, raw: x })),
+            onConfirm: (selected) => {
+              selected.forEach(s => {
+                Store.save('reminders', {
+                  title: s.label,
+                  dueDate: addDaysStr(trip.startDate, -1),
+                  dueTime: '18:00',
+                  offsetMinutes: 60,
+                  done: false,
+                  notes: s.sub || ''
+                });
+              });
+              showToast(`تمت إضافة ${selected.length} مهام للتذكيرات`);
+            }
+          });
+        });
+
+        app.querySelector('#ai-trip-itin')?.addEventListener('click', () => {
+          const trip = Store.get('trips', UI.selectedTripId);
+          if (!trip) return;
+          runAiHelper({
+            title: `أنشطة مقترحة في ${trip.destination}`,
+            prompt: `اقترح 6 أنشطة ومعالم ومتاحف مميزة في ${trip.destination} مع أوقات الزيارة المناسبة. أعد JSON فقط: [{"title":"...","time":"16:00","note":"..."}]`,
+            mapToItems: (arr) => (arr || []).map(x => ({ label: x.title, sub: `${x.time || ''} • ${x.note || ''}`, raw: x })),
+            onConfirm: (selected) => {
+              selected.forEach((s, i) => {
+                Store.save('itinerary', {
+                  tripId: trip.id,
+                  date: addDaysStr(trip.startDate, i % Math.max(1, daysBetween(trip.startDate, trip.endDate) + 1)),
+                  time: s.raw.time || '16:00',
+                  title: s.label,
+                  notes: s.raw.note || ''
+                });
+              });
+              showToast(`تمت إضافة ${selected.length} أنشطة للجدول`);
+            }
+          });
+        });
+
+        app.querySelector('#ai-trip-pack')?.addEventListener('click', () => {
+          const trip = Store.get('trips', UI.selectedTripId);
+          if (!trip) return;
+          runAiHelper({
+            title: `اقتراحات حقيبة ${trip.destination}`,
+            prompt: `اقترح 8 أغراض مهمة لحقيبة السفر إلى ${trip.destination} (${trip.tripType}). أعد JSON فقط: [{"label":"...","group":"..."}]`,
+            mapToItems: (arr) => (arr || []).map(x => ({ label: x.label, sub: x.group, raw: x })),
+            onConfirm: (selected) => {
+              selected.forEach(s => {
+                Store.save('packing', { tripId: trip.id, label: s.label, group: s.raw.group || 'مقترحات', qty: 1, packed: false });
+              });
+              showToast(`تمت إضافة ${selected.length} أغراض للحقيبة`);
+            }
+          });
+        });
+
+        app.querySelector('#add-outing-btn')?.addEventListener('click', openOutingFormSheet);
+        app.querySelector('#empty-add-outing-2')?.addEventListener('click', openOutingFormSheet);
+        app.querySelectorAll('[data-out-filter]').forEach(btn => {
+          btn.addEventListener('click', () => { UI.outingFilter = btn.dataset.outFilter; render(); });
+        });
+        app.querySelectorAll('[data-del-outing]').forEach(btn => btn.addEventListener('click', () => Store.remove('outings', btn.dataset.delOuting)));
+        app.querySelectorAll('[data-ics-outing]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const o = Store.get('outings', btn.dataset.icsOuting);
+            if (o) downloadICS({ title: o.title, date: o.date, time: o.time || '16:00', location: o.locationName, description: o.notes, reminderMin: 60 });
+          });
+        });
+        app.querySelectorAll('[data-toggle-out-item]').forEach(el => {
+          el.addEventListener('click', () => {
+            const [oid, iid] = el.dataset.toggleOutItem.split(':');
+            const o = Store.get('outings', oid);
+            if (!o) return;
+            const nextList = (o.checklist || []).map(it => it.id === iid ? { ...it, done: !it.done } : it);
+            Store.save('outings', { ...o, checklist: nextList });
+          });
+        });
+
+        app.querySelector('#ai-outing-ideas')?.addEventListener('click', () => {
+          const city = Store.data.settings.city || 'حائل';
+          runAiHelper({
+            title: `أفكار طلعات وكشتات في ${city}`,
+            prompt: `اقترح 5 أفكار طلعات ويكند متنوعة في ${city} وما حولها (كشتة برية، معالم تاريخية، مطاعم/كافيهات، جبال). أعد JSON فقط: [{"title":"...","location":"...","note":"..."}]`,
+            mapToItems: (arr) => (arr || []).map(x => ({ label: x.title, sub: `${x.location || ''} • ${x.note || ''}`, raw: x })),
+            onConfirm: (selected) => {
+              selected.forEach(s => {
+                Store.save('outings', {
+                  title: s.label,
+                  type: 'weekendGet',
+                  date: addDaysStr(todayStr(), 4),
+                  time: '16:30',
+                  locationName: s.raw.location || city,
+                  notes: s.raw.note || '',
+                  checklist: []
+                });
+              });
+              showToast(`تمت إضافة ${selected.length} طلعات`);
+            }
+          });
+        });
+
+        app.querySelector('#add-place-btn')?.addEventListener('click', openPlaceFormSheet);
+        app.querySelectorAll('[data-pl-filter]').forEach(btn => {
+          btn.addEventListener('click', () => { UI.placeFilter = btn.dataset.plFilter; render(); });
+        });
+        app.querySelectorAll('[data-del-place]').forEach(btn => btn.addEventListener('click', () => Store.remove('places', btn.dataset.delPlace)));
+
+        app.querySelector('#ai-place-ideas')?.addEventListener('click', () => {
+          const city = Store.data.settings.city || 'حائل';
+          runAiHelper({
+            title: `أماكن مقترحة في ${city}`,
+            prompt: `اقترح 5 أماكن ومتاحف ومواقع طبيعية مميزة في ${city} مع أوقات العمل التقريبية. أعد JSON فقط: [{"name":"...","hours":"...","note":"..."}]`,
+            mapToItems: (arr) => (arr || []).map(x => ({ label: x.name, sub: `${x.hours || ''} • ${x.note || ''}`, raw: x })),
+            onConfirm: (selected) => {
+              selected.forEach(s => {
+                Store.save('places', {
+                  name: s.label,
+                  category: 'museum',
+                  city,
+                  hours: s.raw.hours || '',
+                  notes: s.raw.note || '',
+                  favorite: true
+                });
+              });
+              showToast(`تم حفظ ${selected.length} أماكن`);
+            }
+          });
+        });
+
+        app.querySelector('#add-rem-btn')?.addEventListener('click', openReminderFormSheet);
+        app.querySelectorAll('[data-rem-filter]').forEach(btn => {
+          btn.addEventListener('click', () => { UI.reminderFilter = btn.dataset.remFilter; render(); });
+        });
+        app.querySelectorAll('[data-toggle-rem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = Store.get('reminders', btn.dataset.toggleRem);
+            if (r) Store.save('reminders', { ...r, done: !r.done });
+          });
+        });
+        app.querySelectorAll('[data-del-rem]').forEach(btn => btn.addEventListener('click', () => Store.remove('reminders', btn.dataset.delRem)));
+        app.querySelectorAll('[data-ics-rem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = Store.get('reminders', btn.dataset.icsRem);
+            if (r) downloadICS({ title: r.title, date: r.dueDate, time: r.dueTime || '09:00', description: r.notes, reminderMin: r.offsetMinutes || 30 });
+          });
+        });
+      }
+
+      /* =====================================================================
+         11. PWA OFFLINE SERVICE WORKER & BOOT
+         ===================================================================== */
+      function setupPWA() {
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+          const swCode = `
+            const CACHE = 'rahhal-v1';
+            self.addEventListener('install', e => {
+              self.skipWaiting();
+              e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+            });
+            self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+            self.addEventListener('fetch', e => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request).then(res => {
+                  const copy = res.clone();
+                  caches.open(CACHE).then(c => c.put(e.request, copy));
+                  return res;
+                }).catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+        }
+      }
+
+      function init() {
+        Store.init();
+        setupPWA();
+        Store.subscribe(render);
+
+        let lastDay = todayStr();
+        setInterval(() => {
+          const nowDay = todayStr();
+          if (nowDay !== lastDay) {
+            lastDay = nowDay;
+            render();
+          }
+        }, 60000);
+
+        render();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
